@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  RoboSpark - Version 2
+  One file only: HTML + CSS + JavaScript, no libraries needed.
+  Open by double-clicking this file.
+
+  WHAT'S NEW in V2 (compared to V1):
+    - Battery voltage choice (6V or 12V) via a small popup dialog
+    - Overvoltage rule: 12V battery burns motor (smoke animation)
+    - Reverse polarity rule: wires in backwards = motor spins in reverse
+    - Motor terminals now labelled A and B
+    - 3-lesson system with progress bar and star tracking
+    - "Next lesson" button appears after solving
+    - Lesson 3 is a 3-step "break it on purpose" challenge
+    - localStorage saves which lessons are done (with try/catch safety)
+    - "Start over" button resets saved progress
+    - Safety disclaimer note at the bottom
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboSpark - Circuit Builder</title>
+  <style>
+    /* ===== UNCHANGED from V1 ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      gap: 10px;
+    }
+
+    header { text-align: center; }
+    header h1 {
+      font-size: 1.6rem;
+      background: linear-gradient(90deg, #58a6ff, #79c0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+    header p { font-size: 0.85rem; color: #8b949e; margin-top: 2px; }
+
+    #goal-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+      font-size: 0.9rem;
+    }
+    #goal-card span { font-weight: bold; color: #ffa657; }
+
+    #toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.96); }
+    .btn-add  { background: #1f6feb; color: #fff; }
+    .btn-add:hover  { opacity: 0.85; }
+    #btn-run  { background: #238636; color: #fff; }
+    #btn-run:hover  { opacity: 0.85; }
+    #btn-reset { background: #da3633; color: #fff; }
+    #btn-reset:hover { opacity: 0.85; }
+
+    #canvas {
+      background: #161b22;
+      border: 2px solid #30363d;
+      border-radius: 12px;
+      touch-action: none;
+      cursor: crosshair;
+      max-width: 100%;
+    }
+
+    #message-box {
+      width: 100%;
+      max-width: 520px;
+      min-height: 54px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 10px 14px;
+      transition: background 0.3s;
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #8b949e;
+    }
+    #message-box.ok    { background: #1a3a2a; border-color: #2ea043; color: #56d364; }
+    #message-box.error { background: #3a1a1a; border-color: #da3633; color: #ff7b72; }
+    #message-box.info  { background: #1a2a3a; border-color: #1f6feb; color: #79c0ff; }
+    /* NEW in V2: warning colour for reverse-polarity result */
+    #message-box.warn  { background: #2a2a1a; border-color: #d29922; color: #f0c945; }
+
+    #how-to {
+      width: 100%;
+      max-width: 520px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.55;
+    }
+    #how-to b { color: #e6edf3; }
+
+    /* ===== NEW STYLES added in V2 ===== */
+
+    /* Progress bar container */
+    #progress-bar-wrap {
+      width: 100%;
+      max-width: 520px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    /* The coloured bar itself */
+    #progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #21262d;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    #progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #58a6ff, #56d364);
+      border-radius: 5px;
+      /* transition makes the bar animate smoothly when it grows */
+      transition: width 0.5s ease;
+      width: 0%;   /* JavaScript will update this */
+    }
+    #stars-label { white-space: nowrap; font-size: 0.9rem; }
+
+    /* "Next lesson" button (hidden until lesson is solved) */
+    #btn-next {
+      display: none;           /* hidden by default */
+      background: #8957e5;
+      color: #fff;
+    }
+    #btn-next:hover { opacity: 0.85; }
+
+    /* "Start over" button */
+    #btn-startover {
+      background: #30363d;
+      color: #8b949e;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+    }
+    #btn-startover:hover { background: #3a4049; color: #e6edf3; }
+
+    /* Battery voltage picker popup overlay */
+    /* In CSS, position:fixed means "stay on screen even when scrolling" */
+    #volt-picker {
+      display: none;            /* hidden until addPart('battery') is called */
+      position: fixed;
+      inset: 0;                 /* covers the entire screen */
+      background: #000000aa;   /* semi-transparent black backdrop */
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Show it by setting display:flex from JavaScript */
+    #volt-picker.visible { display: flex; }
+    #volt-picker-box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 24px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 220px;
+    }
+    #volt-picker-box h3 { color: #e6edf3; }
+    .btn-volt {
+      font-size: 1.1rem;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.1s;
+    }
+    .btn-volt:active { transform: scale(0.96); }
+    #btn-6v  { background: #238636; color: #fff; }
+    #btn-12v { background: #d29922; color: #0d1117; }
+
+    /* Safety disclaimer at the bottom */
+    #disclaimer {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #484f58;
+      padding: 4px 0 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>&#x26A1; RoboSpark</h1>
+    <p>Build your first circuit</p>
+  </header>
+
+  <!-- NEW V2: Progress bar + star counter at the top -->
+  <div id="progress-bar-wrap">
+    <span id="stars-label">&#x2B50; 0 / 3</span>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <!-- "Start over" clears localStorage and resets to Lesson 1 -->
+    <button id="btn-startover" onclick="startOver()">Start over</button>
+  </div>
+
+  <!-- Goal card: text is updated by JavaScript when lesson changes -->
+  <div id="goal-card">
+    <span id="goal-text">&#x1F3AF; <b>Goal:</b> Loading...</span>
+  </div>
+
+  <div id="toolbar">
+    <!-- clicking "Add battery" now shows the voltage picker first -->
+    <button class="btn-add" onclick="showVoltPicker()">&#x1F50B; Add battery</button>
+    <button class="btn-add" onclick="addPart('switch')">&#x1F518; Add switch</button>
+    <button class="btn-add" onclick="addPart('motor')">&#x2699;&#xFE0F; Add motor</button>
+    <button id="btn-run"   onclick="runCircuit()">&#x25B6; Run</button>
+    <button id="btn-reset" onclick="resetAll()">&#x21BA; Reset</button>
+    <!-- NEW V2: appears after a lesson is solved -->
+    <button id="btn-next"  onclick="nextLesson()">&#x27A1;&#xFE0F; Next lesson</button>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <div id="message-box">Add parts, connect wires, then press Run.</div>
+
+  <div id="how-to">
+    <b>How to play:</b><br>
+    1. Click <b>Add battery</b> to place a battery (choose 6V or 12V).<br>
+    2. <b>Drag</b> a part to move it.<br>
+    3. <b>Click a terminal dot</b> (A or B) then <b>click another terminal dot</b> to draw a wire.<br>
+    4. Click the <b>switch body</b> to open/close it (green label = closed).<br>
+    5. Press <b>Run</b> to see what happens!<br>
+    <b>Tip:</b> Motor terminal <b>A</b> is the "forward" input. Swap wires for Lesson 2!
+  </div>
+
+  <!-- NEW V2: Battery voltage picker popup -->
+  <div id="volt-picker">
+    <div id="volt-picker-box">
+      <h3>&#x1F50B; Battery voltage?</h3>
+      <button class="btn-volt" id="btn-6v"  onclick="addBattery(6)">6V  (safe)</button>
+      <button class="btn-volt" id="btn-12v" onclick="addBattery(12)">12V (danger!)</button>
+      <button style="background:#21262d;color:#8b949e;border-radius:8px;padding:8px;"
+              onclick="hideVoltPicker()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- NEW V2: Safety disclaimer -->
+  <div id="disclaimer">
+    &#x26A0;&#xFE0F; Simplified model for learning. Real hardware safety rules are different.
+  </div>
+
+  <script>
+    /* ========================================================
+       JAVASCRIPT - logic of the game.
+       Comments with "V2 NEW" mark code added in Version 2.
+       Comments with "UNCHANGED" mark code kept exactly from V1.
+       ======================================================== */
+
+    // --------------------------------------------------------
+    // 1. CANVAS SETUP  [UNCHANGED from V1]
+    // --------------------------------------------------------
+    const canvas = document.getElementById('canvas');
+    const ctx    = canvas.getContext('2d');
+
+    const MAX_W = 520;
+    canvas.width  = Math.min(MAX_W, window.innerWidth - 24);
+    canvas.height = Math.round(canvas.width * 0.72);
+
+    // --------------------------------------------------------
+    // 2. DATA STORAGE  [mostly UNCHANGED, a few V2 additions]
+    // --------------------------------------------------------
+    let parts           = [];
+    let wires           = [];
+    let pendingTerminal = null;
+    let dragging        = null;
+    let dragOffX        = 0;
+    let dragOffY        = 0;
+    let motorSpinning   = false;
+    let motorReversed   = false;   // V2 NEW: true when polarity is reversed
+    let motorAngle      = 0;
+    let particles       = [];
+    let animFrameId     = null;
+    let particleFrameId = null;
+
+    const PART_W = 80;
+    const PART_H = 48;
+
+    // --------------------------------------------------------
+    // V2 NEW: LESSON SYSTEM
+    //   currentLesson: which lesson we are on (0, 1, or 2)
+    //   starsEarned:   how many lessons the user has solved
+    //   lesson3Step:   tracks progress inside Lesson 3 (0, 1, 2)
+    //   lessonSolved:  true once the current lesson's goal is met
+    //
+    //   LESSONS array: each entry has a goal text to show the user.
+    // --------------------------------------------------------
+    const LESSONS = [
+      {
+        id: 0,
+        goal: '&#x1F3AF; <b>Lesson 1:</b> Make the motor spin using the battery and switch.',
+      },
+      {
+        id: 1,
+        goal: '&#x1F504; <b>Lesson 2:</b> Make the motor spin the <b>other way</b> (swap the wires into the motor).',
+      },
+      {
+        id: 2,
+        goal: '&#x1F4A5; <b>Lesson 3 – Break it on purpose!</b> Step 1: cause a short circuit. Then Step 2: burn the motor with 12V. Then Step 3: fix it to spin safely.',
+      },
+    ];
+
+    let currentLesson = 0;   // which lesson index (0-based)
+    let lessonSolved  = false;
+    let lesson3Step   = 0;   // 0 = need short, 1 = need overvolts, 2 = need correct
+
+    // V2 NEW: Load saved stars from localStorage.
+    // localStorage is the browser's tiny built-in save system.
+    // try/catch means: "attempt this, but if it fails (e.g. private
+    // browsing blocks storage), just use the default value silently."
+    let starsEarned = 0;
+    try {
+      const saved = localStorage.getItem('robospark_stars');
+      if (saved !== null) starsEarned = parseInt(saved, 10);
+
+      const savedLesson = localStorage.getItem('robospark_lesson');
+      if (savedLesson !== null) currentLesson = Math.min(parseInt(savedLesson, 10), LESSONS.length - 1);
+    } catch(e) { /* storage blocked – that is fine, just start fresh */ }
+
+    // --------------------------------------------------------
+    // V2 NEW: updateLessonUI()
+    //   Updates the goal card text, stars counter, and progress bar.
+    //   Called whenever the lesson changes or stars are awarded.
+    // --------------------------------------------------------
+    function updateLessonUI() {
+      document.getElementById('goal-text').innerHTML = LESSONS[currentLesson].goal;
+      document.getElementById('stars-label').textContent =
+        '\u2B50 ' + starsEarned + ' / 3';
+      // Progress bar width = (stars / total) * 100%
+      document.getElementById('progress-fill').style.width =
+        (starsEarned / LESSONS.length * 100) + '%';
+    }
+
+    // --------------------------------------------------------
+    // V2 NEW: nextLesson()
+    //   Called by the "Next lesson" button after a lesson is solved.
+    // --------------------------------------------------------
+    function nextLesson() {
+      if (currentLesson < LESSONS.length - 1) {
+        currentLesson++;
+        lesson3Step = 0;
+        // Try to save progress to localStorage
+        try { localStorage.setItem('robospark_lesson', currentLesson); } catch(e) {}
+      }
+      lessonSolved = false;
+      document.getElementById('btn-next').style.display = 'none';
+      resetAll();     // clear the canvas for the new lesson
+      updateLessonUI();
+    }
+
+    // V2 NEW: startOver() – wipes all saved progress
+    function startOver() {
+      try {
+        localStorage.removeItem('robospark_stars');
+        localStorage.removeItem('robospark_lesson');
+      } catch(e) {}
+      starsEarned   = 0;
+      currentLesson = 0;
+      lessonSolved  = false;
+      lesson3Step   = 0;
+      document.getElementById('btn-next').style.display = 'none';
+      updateLessonUI();
+      resetAll();
+    }
+
+    // V2 NEW: awardStar() – give a star and save to localStorage
+    function awardStar() {
+      if (starsEarned < LESSONS.length) {
+        starsEarned++;
+        try { localStorage.setItem('robospark_stars', starsEarned); } catch(e) {}
+        updateLessonUI();
+      }
+      lessonSolved = true;
+      // Show the Next lesson button (unless we're on the last lesson)
+      if (currentLesson < LESSONS.length - 1) {
+        document.getElementById('btn-next').style.display = 'inline-block';
+      }
+    }
+
+    // --------------------------------------------------------
+    // V2 NEW: Battery voltage picker popup
+    //   showVoltPicker() makes the overlay visible.
+    //   hideVoltPicker() hides it again.
+    //   addBattery(volts) is called when user picks 6V or 12V.
+    // --------------------------------------------------------
+    function showVoltPicker() {
+      document.getElementById('volt-picker').classList.add('visible');
+    }
+    function hideVoltPicker() {
+      document.getElementById('volt-picker').classList.remove('visible');
+    }
+    function addBattery(volts) {
+      hideVoltPicker();
+      // addPart() now accepts an optional 'volts' argument
+      addPart('battery', volts);
+    }
+
+    // --------------------------------------------------------
+    // 3. TERMINAL POSITIONS  [UNCHANGED from V1]
+    //    A = left terminal, B = right terminal
+    // --------------------------------------------------------
+    function getTerminals(part) {
+      const cy = part.y + PART_H / 2;
+      return [
+        { id: part.id + '_A', partId: part.id, side: 'A', x: part.x,          y: cy },
+        { id: part.id + '_B', partId: part.id, side: 'B', x: part.x + PART_W, y: cy },
+      ];
+    }
+
+    // --------------------------------------------------------
+    // 4. ADD A PART  [V2 CHANGE: battery gets a 'volts' property]
+    // --------------------------------------------------------
+    function addPart(type, volts) {
+      const offset = parts.length * 20;
+      let startX = { battery: 20, switch: canvas.width/2 - PART_W/2, motor: canvas.width - PART_W - 20 }[type];
+      startX += offset % 40;
+      let startY = canvas.height / 2 - PART_H / 2 + offset % 30;
+
+      const part = {
+        id:     type + '_' + Date.now(),
+        type:   type,
+        x:      Math.max(0, Math.min(canvas.width - PART_W, startX)),
+        y:      Math.max(0, Math.min(canvas.height - PART_H, startY)),
+        closed: type === 'switch' ? false : null,
+        // V2 NEW: battery stores its voltage; default 6 if not given
+        volts:  type === 'battery' ? (volts || 6) : null,
+        // V2 NEW: motor can be "burned" – shown with smoke icon
+        burned: false,
+      };
+      parts.push(part);
+      draw();
+    }
+
+    // --------------------------------------------------------
+    // 5. DRAWING  [UNCHANGED structure; drawPart has V2 additions]
+    // --------------------------------------------------------
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawGrid();
+      for (const wire of wires)    drawWire(wire);
+      if (pendingTerminal) {
+        ctx.beginPath();
+        ctx.arc(pendingTerminal.x, pendingTerminal.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffa657';
+        ctx.fill();
+      }
+      for (const part of parts)    drawPart(part);
+      for (const p   of particles) drawParticle(p);
+    }
+
+    // [UNCHANGED from V1]
+    function drawGrid() {
+      const s = 24;
+      ctx.fillStyle = '#21262d';
+      for (let x = s; x < canvas.width;  x += s)
+        for (let y = s; y < canvas.height; y += s) {
+          ctx.beginPath(); ctx.arc(x, y, 1, 0, Math.PI*2); ctx.fill();
+        }
+    }
+
+    // [UNCHANGED from V1]
+    function drawWire(wire) {
+      ctx.beginPath();
+      ctx.moveTo(wire.from.x, wire.from.y);
+      const mx = (wire.from.x + wire.to.x) / 2;
+      ctx.bezierCurveTo(mx, wire.from.y, mx, wire.to.y, wire.to.x, wire.to.y);
+      ctx.strokeStyle = '#58a6ff';
+      ctx.lineWidth   = 3;
+      ctx.stroke();
+    }
+
+    // [MOSTLY UNCHANGED; V2 adds voltage label on battery,
+    //  A/B labels on motor terminals, burned state on motor]
+    function drawPart(part) {
+      const {x, y} = part;
+
+      // V2 NEW: if the motor is burned, give it a red glow instead of blue
+      ctx.shadowColor = part.burned ? '#ff7b7255' : '#58a6ff33';
+      ctx.shadowBlur  = 12;
+      ctx.beginPath();
+      roundRect(ctx, x, y, PART_W, PART_H, 8);
+      // V2 NEW: burned motor box has a reddish tint
+      ctx.fillStyle   = part.burned ? '#2a1a1a' : '#21262d';
+      ctx.strokeStyle = part.burned ? '#da3633' : '#30363d';
+      ctx.lineWidth   = 2;
+      ctx.fill(); ctx.stroke();
+      ctx.shadowBlur  = 0;
+
+      ctx.textAlign    = 'center';
+      ctx.textBaseline = 'middle';
+
+      if (part.type === 'battery') {
+        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#e6edf3';
+        ctx.fillText('\uD83D\uDD0B', x + PART_W/2, y + PART_H/2 - 4);
+        ctx.font = 'bold 8px sans-serif';
+        // V2 NEW: show the actual chosen voltage (6V or 12V)
+        ctx.fillStyle = part.volts === 12 ? '#d29922' : '#ffa657';
+        ctx.fillText(part.volts + 'V BATTERY', x + PART_W/2, y + PART_H - 7);
+        // + / - labels on the outside of the box
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillStyle = '#ff7b72'; ctx.fillText('+', x - 9,          y + PART_H/2);
+        ctx.fillStyle = '#79c0ff'; ctx.fillText('-', x + PART_W + 9, y + PART_H/2);
+      }
+
+      if (part.type === 'switch') {
+        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#e6edf3';
+        ctx.fillText('\uD83D\uDD18', x + PART_W/2, y + PART_H/2 - 4);
+        ctx.font = 'bold 8px sans-serif';
+        ctx.fillStyle = part.closed ? '#56d364' : '#ff7b72';
+        ctx.fillText(part.closed ? 'CLOSED' : 'OPEN - click', x + PART_W/2, y + PART_H - 7);
+      }
+
+      if (part.type === 'motor') {
+        ctx.save();
+        ctx.translate(x + PART_W/2, y + PART_H/2 - 6);
+        if (motorSpinning) {
+          // V2 NEW: if reversed, spin the OTHER direction (negative angle)
+          const dir = motorReversed ? -1 : 1;
+          ctx.rotate(dir * motorAngle * Math.PI / 180);
+        }
+        ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#e6edf3';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        // V2 NEW: if burned show smoke emoji instead of gear
+        ctx.fillText(part.burned ? '\uD83D\uDCA8' : '\u2699\uFE0F', 0, 0);
+        ctx.restore();
+        ctx.font = 'bold 8px sans-serif';
+        ctx.fillStyle = '#ffa657';
+        ctx.textAlign = 'center';
+        ctx.fillText('6V MOTOR', x + PART_W/2, y + PART_H - 5);
+      }
+
+      // Draw terminal dots
+      const terminals = getTerminals(part);
+      for (const t of terminals) {
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = (pendingTerminal && pendingTerminal.id === t.id) ? '#ffa657' : '#388bfd';
+        ctx.fill();
+        ctx.strokeStyle = '#0d1117'; ctx.lineWidth = 1.5; ctx.stroke();
+
+        // V2 NEW: draw A / B label next to terminal dots
+        //   This lets the user know which terminal is which,
+        //   which matters for polarity in Lesson 2 and 3.
+        ctx.font      = 'bold 9px sans-serif';
+        ctx.fillStyle = '#8b949e';
+        ctx.textAlign = t.side === 'A' ? 'right' : 'left';
+        ctx.textBaseline = 'middle';
+        const labelX = t.side === 'A' ? t.x - 8 : t.x + 8;
+        ctx.fillText(t.side, labelX, t.y);
+      }
+
+      ctx.textAlign    = 'left';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // [UNCHANGED from V1]
+    function drawParticle(p) {
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color; ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // [UNCHANGED from V1]
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
+      ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+      ctx.lineTo(x+w,y+h-r);
+      ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+      ctx.lineTo(x+r,y+h);
+      ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+      ctx.lineTo(x,y+r);
+      ctx.quadraticCurveTo(x,y,x+r,y);
+      ctx.closePath();
+    }
+
+    // --------------------------------------------------------
+    // 6. INTERACTION  [UNCHANGED from V1]
+    // --------------------------------------------------------
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (canvas.width  / rect.width),
+        y: (cy - rect.top)  * (canvas.height / rect.height),
+      };
+    }
+
+    function partAt(x, y) {
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        if (x >= p.x && x <= p.x+PART_W && y >= p.y && y <= p.y+PART_H) return p;
+      }
+      return null;
+    }
+
+    function terminalAt(x, y, r = 12) {
+      for (const part of parts)
+        for (const t of getTerminals(part)) {
+          const dx = t.x-x, dy = t.y-y;
+          if (Math.sqrt(dx*dx+dy*dy) <= r) return t;
+        }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown',  onPointerDown);
+    canvas.addEventListener('touchstart', onPointerDown, {passive:false});
+
+    function onPointerDown(e) {
+      e.preventDefault();
+      const pos = getPos(e);
+
+      const t = terminalAt(pos.x, pos.y);
+      if (t) {
+        if (!pendingTerminal) {
+          pendingTerminal = t;
+        } else {
+          if (pendingTerminal.id !== t.id && pendingTerminal.partId !== t.partId) {
+            wires.push({ from: pendingTerminal, to: t });
+          }
+          pendingTerminal = null;
+        }
+        draw(); return;
+      }
+
+      const p = partAt(pos.x, pos.y);
+      if (p && p.type === 'switch') { p.closed = !p.closed; draw(); return; }
+
+      if (p) { dragging = p; dragOffX = pos.x - p.x; dragOffY = pos.y - p.y; }
+    }
+
+    canvas.addEventListener('mousemove',  onPointerMove);
+    canvas.addEventListener('touchmove',  onPointerMove, {passive:false});
+
+    function onPointerMove(e) {
+      e.preventDefault();
+      if (!dragging) return;
+      const pos = getPos(e);
+      dragging.x = Math.max(0, Math.min(canvas.width  - PART_W, pos.x - dragOffX));
+      dragging.y = Math.max(0, Math.min(canvas.height - PART_H, pos.y - dragOffY));
+      for (const wire of wires) {
+        for (const key of ['from','to']) {
+          const pt = wire[key];
+          const owner = parts.find(p => p.id === pt.partId);
+          if (owner) {
+            const match = getTerminals(owner).find(t => t.id === pt.id);
+            if (match) { pt.x = match.x; pt.y = match.y; }
+          }
+        }
+      }
+      draw();
+    }
+
+    canvas.addEventListener('mouseup',  () => { dragging = null; });
+    canvas.addEventListener('touchend', () => { dragging = null; });
+
+    // --------------------------------------------------------
+    // 7. CIRCUIT CHECKER  [V2: same BFS core + 2 new rules
+    //    + lesson routing]
+    // --------------------------------------------------------
+    function runCircuit() {
+      stopAnimations();
+
+      const battery = parts.find(p => p.type === 'battery');
+      const sw      = parts.find(p => p.type === 'switch');
+      const motor   = parts.find(p => p.type === 'motor');
+
+      if (!battery || !sw || !motor) {
+        showMessage('Place all three parts first: battery, switch and motor.', 'info');
+        return;
+      }
+
+      // Build adjacency map (same BFS graph as V1)
+      const adj = {};
+      function addEdge(a, b) {
+        if (!adj[a]) adj[a] = [];
+        if (!adj[b]) adj[b] = [];
+        adj[a].push(b); adj[b].push(a);
+      }
+      for (const wire of wires) addEdge(wire.from.id, wire.to.id);
+      if (sw.closed) {
+        const [swA, swB] = getTerminals(sw).map(t => t.id);
+        addEdge(swA, swB);
+      }
+
+      // BFS helper (same as V1)
+      function canReach(startId, goalId, blocked = new Set()) {
+        const visited = new Set();
+        const queue   = [startId];
+        while (queue.length) {
+          const cur = queue.shift();
+          if (cur === goalId) return true;
+          if (visited.has(cur) || blocked.has(cur)) continue;
+          visited.add(cur);
+          for (const n of (adj[cur] || [])) queue.push(n);
+        }
+        return false;
+      }
+
+      const [batPlus, batMinus] = getTerminals(battery).map(t => t.id);
+      const motorTermIds        = new Set(getTerminals(motor).map(t => t.id));
+      const [motorA, motorB]    = getTerminals(motor).map(t => t.id);
+
+      // ---- RULE 1 (from V1): Short circuit ----
+      const isShort = canReach(batPlus, batMinus, motorTermIds);
+      if (isShort) {
+        showMessage('\uD83D\uDCA5 Short circuit! The battery got too hot. Always put a load (like a motor) between + and \u2212.  Try again!', 'error');
+        spawnParticles('spark', battery);
+        // V2 NEW: Lesson 3 tracking – step 0 expects a short circuit
+        if (currentLesson === 2 && lesson3Step === 0) {
+          lesson3Step = 1;
+          showMessage('\uD83D\uDCA5 Short circuit! Good \u2013 that\u2019s Step 1 done. Now Step 2: burn the motor with a 12V battery (reset, add 12V battery, connect + \u2192 motor \u2192 - without a switch).', 'error');
+        }
+        return;
+      }
+
+      // ---- Check if there is ANY complete path bat+ → motor → bat- ----
+      const forwardOk  = canReach(batPlus, motorA) && canReach(motorB, batMinus);
+      const reverseOk  = canReach(batPlus, motorB) && canReach(motorA, batMinus);
+      const circuitOk  = forwardOk || reverseOk;
+
+      if (!circuitOk) {
+        showMessage('\uD83D\uDD0C The circuit is not complete. Check your wires and make sure the switch is CLOSED.', 'info');
+        return;
+      }
+
+      // ---- RULE 2 (V2 NEW): Overvoltage ----
+      // The motor is rated 6V.  If battery voltage > 9V it burns.
+      if (battery.volts > 9) {
+        // Mark the motor as burned so draw() shows smoke
+        motor.burned = true;
+        showMessage('\uD83D\uDD25 The motor burned out! It is rated for 6V but got ' + battery.volts + 'V. That is too much \u2014 always match the voltage rating.', 'error');
+        spawnParticles('smoke', motor);
+        draw();  // redraw to show burned state immediately
+        // V2 NEW: Lesson 3 tracking – step 1 expects overvoltage
+        if (currentLesson === 2 && lesson3Step === 1) {
+          lesson3Step = 2;
+          showMessage('\uD83D\uDD25 Motor burned! Great \u2013 Step 2 done. Now Step 3: reset, use a 6V battery, and wire it correctly to make the motor spin safely.', 'error');
+        }
+        return;
+      }
+
+      // ---- RULE 3 (V2 NEW): Reverse polarity ----
+      // "Forward" = battery + connected to motor terminal A.
+      // "Reverse" = battery + connected to motor terminal B.
+      if (reverseOk && !forwardOk) {
+        motorReversed = true;
+        motorSpinning = true;
+        animateMotor();
+        showMessage('\uD83D\uDD04 The motor is spinning BACKWARD! The wires are swapped (+ into terminal B). Not harmful for a motor, but it can damage other parts.', 'warn');
+
+        // Lesson 2 goal: spin motor in reverse
+        if (currentLesson === 1 && !lessonSolved) {
+          showMessage('\uD83C\uDF1F \uD83D\uDD04 You did it! Motor spinning backward \u2014 Lesson 2 complete! \u2B50', 'ok');
+          awardStar();
+        }
+        return;
+      }
+
+      // ---- Correct forward circuit ----
+      motorReversed = false;
+      motorSpinning = true;
+      animateMotor();
+      spawnParticles('spin', motor);
+      showMessage('\uD83C\uDF1F It works! The motor is spinning forward. Well done!', 'ok');
+
+      // Lesson 1 goal: spin motor forward
+      if (currentLesson === 0 && !lessonSolved) {
+        showMessage('\uD83C\uDF1F \u2B50 It works! Motor is spinning \u2014 Lesson 1 complete!', 'ok');
+        awardStar();
+      }
+
+      // Lesson 3 step 2: fix the circuit correctly
+      if (currentLesson === 2 && lesson3Step === 2 && !lessonSolved) {
+        showMessage('\uD83C\uDF1F \u2B50 Perfect! You caused a short, burned a motor, then fixed it \u2014 Lesson 3 complete!', 'ok');
+        awardStar();
+      }
+    }
+
+    // --------------------------------------------------------
+    // 8. ANIMATIONS  [V2 adds motorReversed support + smoke]
+    // --------------------------------------------------------
+
+    // Motor spin animation [V2: reversed direction supported]
+    function animateMotor() {
+      // V2 NEW: if reversed, decrement angle instead of increment
+      const step = motorReversed ? -4 : 4;
+      motorAngle = ((motorAngle + step) % 360 + 360) % 360;
+      draw();
+      if (motorSpinning) animFrameId = requestAnimationFrame(animateMotor);
+    }
+
+    // V2 NEW: spawnParticles now takes a 'source' part so sparks
+    // appear at the right location (battery for short, motor for burn)
+    function spawnParticles(type, sourcePart) {
+      const ox = sourcePart ? sourcePart.x + PART_W/2 : canvas.width/2;
+      const oy = sourcePart ? sourcePart.y + PART_H/2 : canvas.height/2;
+
+      // Choose colour based on type:
+      //   'spark' = orange/red (short circuit at battery)
+      //   'smoke' = grey tones (motor burn)
+      //   'spin'  = green (success)
+      const colorFn = {
+        spark: () => Math.random() > 0.5 ? '#ffa657' : '#ff7b72',
+        smoke: () => { const g = Math.floor(Math.random()*80+80); return `rgb(${g},${g},${g})`; },
+        spin:  () => '#56d364',
+      }[type] || (() => '#888');
+
+      for (let i = 0; i < 35; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3.5 + 1;
+        particles.push({
+          x: ox, y: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r:  Math.random() * 5 + 2,
+          alpha: 1,
+          color: colorFn(),
+        });
+      }
+      animateParticles();
+    }
+
+    // [UNCHANGED from V1]
+    function animateParticles() {
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.09;
+        p.alpha -= 0.025;
+      }
+      particles = particles.filter(p => p.alpha > 0);
+      draw();
+      if (particles.length) particleFrameId = requestAnimationFrame(animateParticles);
+    }
+
+    // [UNCHANGED from V1]
+    function stopAnimations() {
+      motorSpinning = false; motorReversed = false; particles = [];
+      if (animFrameId)     cancelAnimationFrame(animFrameId);
+      if (particleFrameId) cancelAnimationFrame(particleFrameId);
+    }
+
+    // --------------------------------------------------------
+    // 9. HELPERS  [UNCHANGED from V1]
+    // --------------------------------------------------------
+    function showMessage(text, type) {
+      const box = document.getElementById('message-box');
+      box.textContent = text;
+      box.className   = type;
+    }
+
+    function resetAll() {
+      parts = []; wires = []; pendingTerminal = null; dragging = null;
+      stopAnimations();
+      showMessage('Add parts, connect wires, then press Run.', '');
+      draw();
+    }
+
+    // --------------------------------------------------------
+    // 10. STARTUP
+    // --------------------------------------------------------
+    updateLessonUI();   // V2 NEW: initialise lesson UI on page load
+    draw();             // draw the empty canvas
+  </script>
+</body>
+</html>
