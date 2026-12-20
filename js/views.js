@@ -9,27 +9,157 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* ---------------- 1. LANDING PAGE ---------------- */
+  /* ---------------- 1. IMMERSIVE LANDING PAGE ---------------- */
+  let miniLabOn = true;
+  let arenaEnv = 'farm';
+
+  function arenaSVG(env) {
+    if (env === 'city') {
+      return `
+        <svg viewBox="0 0 720 210" width="100%" height="210" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#111827"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="210" fill="url(#citySky)"/>
+          <circle cx="620" cy="44" r="22" fill="#f5a623" opacity="0.85"/>
+          <!-- Futuristic Indian City Skyline -->
+          <rect x="40" y="74" width="52" height="96" rx="4" fill="#263042"/>
+          <rect x="110" y="48" width="64" height="122" rx="4" fill="#1f2937"/>
+          <rect x="195" y="64" width="56" height="106" rx="4" fill="#2d3748"/>
+          <rect x="280" y="38" width="70" height="132" rx="6" fill="#222b3a"/>
+          <rect x="380" y="60" width="62" height="110" rx="4" fill="#283142"/>
+          <rect x="470" y="44" width="74" height="126" rx="5" fill="#1e2634"/>
+          <rect x="570" y="72" width="60" height="98" rx="4" fill="#263042"/>
+          <!-- Metro elevated line -->
+          <rect x="0" y="122" width="720" height="8" fill="#38bdf8" opacity="0.35"/>
+          <!-- Glowing windows -->
+          <rect x="124" y="62" width="10" height="10" fill="#f5a623" opacity="0.75"/>
+          <rect x="144" y="62" width="10" height="10" fill="#38bdf8" opacity="0.75"/>
+          <rect x="296" y="54" width="12" height="12" fill="#38bdf8" opacity="0.8"/>
+          <rect x="320" y="74" width="12" height="12" fill="#f5a623" opacity="0.8"/>
+          <rect x="490" y="64" width="14" height="10" fill="#68d391" opacity="0.8"/>
+          <!-- Smart Street Road -->
+          <rect x="0" y="166" width="720" height="44" fill="#0f172a"/>
+          <line x1="0" y1="188" x2="720" y2="188" stroke="#f5a623" stroke-width="3" stroke-dasharray="22 16"/>
+          <!-- Traffic sensor pole -->
+          <rect x="650" y="96" width="8" height="70" fill="#64748b"/>
+          <circle cx="654" cy="96" r="10" fill="#2f855a" stroke="#68d391" stroke-width="2"/>
+          <!-- Animated Clean City Rover -->
+          <g class="arena-rover">
+            <rect x="70" y="132" width="94" height="34" rx="10" fill="#f07b22" stroke="#fdf9f0" stroke-width="2"/>
+            <rect x="86" y="118" width="46" height="18" rx="6" fill="#262c36" stroke="#38bdf8" stroke-width="1.5"/>
+            <circle cx="109" cy="127" r="4" fill="#38bdf8"/>
+            <circle cx="92" cy="170" r="11" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="142" cy="170" r="11" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+            <!-- Ultrasonic wave -->
+            <path d="M172 138 Q184 148 172 158" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+            <path d="M180 132 Q196 148 180 164" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.65"/>
+          </g>
+        </svg>`;
+    }
+    if (env === 'space') {
+      return `
+        <svg viewBox="0 0 720 210" width="100%" height="210" preserveAspectRatio="xMidYMid slice">
+          <rect width="720" height="210" fill="#0b0f17"/>
+          <circle cx="90" cy="36" r="2" fill="#fff" opacity="0.8"/>
+          <circle cx="210" cy="28" r="1.5" fill="#bae6fd" opacity="0.8"/>
+          <circle cx="340" cy="48" r="2" fill="#fde68a" opacity="0.8"/>
+          <circle cx="510" cy="26" r="2" fill="#fff" opacity="0.8"/>
+          <circle cx="640" cy="54" r="1.5" fill="#bae6fd" opacity="0.8"/>
+          <!-- Planet / Moon -->
+          <circle cx="585" cy="58" r="30" fill="#f07b22" opacity="0.85"/>
+          <ellipse cx="585" cy="58" rx="48" ry="10" fill="none" stroke="#ffd07b" stroke-width="2" opacity="0.5"/>
+          <!-- Launchpad Tower -->
+          <rect x="610" y="88" width="12" height="82" fill="#475569"/>
+          <polygon points="640,84 654,120 626,120" fill="#fdf9f0"/>
+          <rect x="626" y="120" width="28" height="44" fill="#e2e8f0"/>
+          <rect x="634" y="132" width="12" height="16" fill="#f07b22"/>
+          <!-- Lunar / Mars Surface -->
+          <path d="M0 168 Q180 154 360 168 T720 164 L720 210 L0 210 Z" fill="#2c221e"/>
+          <!-- Animated Explorer Rover -->
+          <g class="arena-rover">
+            <rect x="68" y="134" width="96" height="30" rx="9" fill="#fdf9f0" stroke="#f07b22" stroke-width="2"/>
+            <rect x="86" y="114" width="26" height="20" rx="5" fill="#1d222b" stroke="#38bdf8" stroke-width="1.8"/>
+            <circle cx="99" cy="124" r="4.5" fill="#38bdf8"/>
+            <line x1="138" y1="116" x2="138" y2="134" stroke="#b8864b" stroke-width="3"/>
+            <circle cx="138" cy="114" r="5" fill="#f5a623"/>
+            <circle cx="90" cy="168" r="11" fill="#14171d" stroke="#f5a623" stroke-width="3"/>
+            <circle cx="142" cy="168" r="11" fill="#14171d" stroke="#f5a623" stroke-width="3"/>
+            <path d="M170 140 Q186 148 170 158" stroke="#68d391" stroke-width="2.5" fill="none"/>
+          </g>
+        </svg>`;
+    }
+    // Default: Smart Farm with Himalayan backdrop
+    return `
+      <svg viewBox="0 0 720 210" width="100%" height="210" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="farmSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d3557"/>
+            <stop offset="100%" stop-color="#2f855a"/>
+          </linearGradient>
+        </defs>
+        <rect width="720" height="210" fill="url(#farmSky)"/>
+        <circle cx="600" cy="48" r="24" fill="#f5a623"/>
+        <!-- Mountains -->
+        <polygon points="0,155 110,65 230,155" fill="#264653" opacity="0.75"/>
+        <polygon points="160,155 290,55 430,155" fill="#2a5460" opacity="0.8"/>
+        <polygon points="370,155 510,72 670,155" fill="#264653" opacity="0.75"/>
+        <!-- Snow peaks -->
+        <polygon points="290,55 262,84 282,78 296,88 318,80" fill="#fdf9f0" opacity="0.85"/>
+        <!-- Green Agricultural Fields -->
+        <path d="M0 152 Q240 138 480 152 T720 148 L720 210 L0 210 Z" fill="#2f855a"/>
+        <path d="M0 174 Q260 166 520 174 T720 172 L720 210 L0 210 Z" fill="#22543d"/>
+        <!-- Smart Water Sensor Post -->
+        <rect x="615" y="110" width="8" height="58" fill="#8b5a2b"/>
+        <rect x="604" y="102" width="30" height="16" rx="4" fill="#14171d" stroke="#38bdf8" stroke-width="1.5"/>
+        <circle cx="619" cy="110" r="3" fill="#68d391"/>
+        <!-- Animated Farm Irrigation Bot -->
+        <g class="arena-rover">
+          <rect x="70" y="132" width="92" height="32" rx="10" fill="#2f855a" stroke="#fdf9f0" stroke-width="2"/>
+          <rect x="86" y="116" width="42" height="18" rx="6" fill="#14171d" stroke="#68d391" stroke-width="1.5"/>
+          <circle cx="107" cy="125" r="4" fill="#68d391"/>
+          <circle cx="92" cy="168" r="11" fill="#14171d" stroke="#deb887" stroke-width="3"/>
+          <circle cx="140" cy="168" r="11" fill="#14171d" stroke="#deb887" stroke-width="3"/>
+          <path d="M168 138 Q182 148 168 158" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+        </g>
+      </svg>`;
+  }
+
   function renderHome() {
     const t = global.RSState.t;
+    const st = global.RSState.get();
+    const worlds = global.RSData.WORLDS || [];
+    const overallPct = Math.round((st.completedLevels.length / global.RSData.LEVELS.length) * 100);
+
     return `
+      <!-- IMMERSIVE HERO -->
       <section class="hero">
         <div class="hero-inner">
           <div>
-            <div class="hero-kicker">✨ Virtual Robotics Lab for Young Innovators</div>
-            <h1 class="hero-title">Robo<span>Spark</span></h1>
-            <div class="hero-motto">Little Sparks. Big Innovations.</div>
-            <p class="lead">
-              Learn robotics. Build robots. Bring your ideas to life.
-            </p>
+            <div class="hero-kicker">⚡ India's Playful Virtual Robotics Lab</div>
+            <h1 class="hero-title">Small Sparks.<br><span>Extraordinary Innovations.</span></h1>
+            <div class="hero-motto">Learn. Build. Experiment. Innovate.</div>
             <div class="hero-actions">
               <button class="btn btn-primary btn-lg" data-nav="learn" data-sub="roadmap">🚀 ${t('startLearning')}</button>
               <button class="btn btn-spark btn-lg" data-nav="build" data-sub="free">🔧 ${t('tryLab')}</button>
+            </div>
+            <div class="hero-mini-pills">
+              <span class="hero-mini-pill">🔋 12 Virtual Parts</span>
+              <span class="hero-mini-pill">🗺️ 3 Robotics Worlds</span>
+              <span class="hero-mini-pill">🤖 Sparky AI Mentor</span>
+              <span class="hero-mini-pill">🛡️ 100% Safe Lab</span>
             </div>
           </div>
 
           <div class="hero-visual">
             <div class="mascot-stage">
+              <span class="floating-part fp-1" title="Battery">🔋</span>
+              <span class="floating-part fp-2" title="DC Motor">⚙️</span>
+              <span class="floating-part fp-3" title="LED">💡</span>
+              <span class="floating-part fp-4" title="Sensor">📡</span>
               <div class="mascot-bubble" id="hero-mascot-bubble">${global.RSBrand.MOODS.wave.text}</div>
               <div class="mascot-svg-wrap" id="hero-mascot-svg" title="Tap Sparky!">${global.RSBrand.mascotSVG('wave', 176)}</div>
               <div class="mascot-mood-row">
@@ -42,35 +172,225 @@
         </div>
       </section>
 
-      <section class="pillars-section" aria-label="Explore RoboSpark">
-        <div class="pillars-grid">
-          <button class="pillar-card pillar-learn" data-nav="learn" data-sub="roadmap">
-            <div class="pillar-icon">📚</div>
-            <h3>Learn</h3>
-            <p>Fun bite-sized levels and interactive flashcards.</p>
-            <span class="pillar-arrow">Start path →</span>
-          </button>
+      <!-- 1. LEARNING ADVENTURE (3 UNLOCKABLE WORLDS) -->
+      <section class="home-band">
+        <div class="home-inner">
+          <div class="band-head">
+            <div>
+              <span class="badge badge-amber">🗺️ Learning Adventure</span>
+              <h2 class="band-title mt-1">Explore 3 Unlockable Robotics Worlds</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" data-nav="learn" data-sub="roadmap">View Full Roadmap →</button>
+          </div>
+          <div class="worlds-grid">
+            ${worlds.map((w, idx) => {
+              const doneCount = w.levelIds.filter((id) => st.completedLevels.includes(id)).length;
+              return `
+                <div class="world-card" data-nav="learn" data-sub="roadmap">
+                  <div class="world-art" style="background:${w.bg};">
+                    <span style="font-size:3.2rem;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.25));">${w.icon}</span>
+                    <span class="badge" style="position:absolute;top:12px;right:12px;background:rgba(20,23,29,0.72);color:#fdf9f0;">World ${idx + 1}</span>
+                  </div>
+                  <div class="world-body">
+                    <div class="space-between">
+                      <strong style="font-size:1.08rem;color:var(--navy);">${esc(w.name)}</strong>
+                    </div>
+                    <p class="muted" style="font-size:0.86rem;">${esc(w.subtitle)}</p>
+                    <div class="space-between mt-1" style="margin-top:auto;">
+                      <span class="badge badge-green">${doneCount}/${w.levelIds.length} Complete</span>
+                      <span style="font-weight:800;font-size:0.84rem;color:var(--primary);">Play →</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </section>
 
-          <button class="pillar-card pillar-build" data-nav="build" data-sub="free">
-            <div class="pillar-icon">🔧</div>
-            <h3>Build</h3>
-            <p>Wire batteries, motors, lights, and sensors safely.</p>
-            <span class="pillar-arrow">Open bench →</span>
-          </button>
+      <!-- 2. ROBOLAB INTERACTIVE PREVIEW -->
+      <section class="home-band home-band-dark">
+        <div class="home-inner lab-preview-grid">
+          <div class="mini-bench">
+            <svg viewBox="0 0 460 190" width="100%" height="190" aria-label="Interactive mini RoboLab preview">
+              <!-- Wires -->
+              <path d="M98 95 L180 55" stroke="${miniLabOn ? '#f07b22' : '#475569'}" stroke-width="5" stroke-linecap="round"/>
+              <path d="M245 55 L330 95" stroke="${miniLabOn ? '#38bdf8' : '#475569'}" stroke-width="5" stroke-linecap="round"/>
+              <path d="M355 128 L98 128 L98 112" stroke="${miniLabOn ? '#68d391' : '#475569'}" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <!-- Battery -->
+              <rect x="34" y="68" width="70" height="54" rx="10" fill="#1d222b" stroke="#f5a623" stroke-width="2.5"/>
+              <text x="69" y="101" text-anchor="middle" fill="#fdf9f0" font-size="16" font-weight="800">6V 🔋</text>
+              <!-- Switch -->
+              <rect x="172" y="34" width="80" height="42" rx="10" fill="#1d222b" stroke="${miniLabOn ? '#68d391' : '#64748b'}" stroke-width="2.5"/>
+              <text x="212" y="60" text-anchor="middle" fill="${miniLabOn ? '#68d391' : '#cbd5e1'}" font-size="13" font-weight="800">${miniLabOn ? 'CLOSED' : 'OPEN'}</text>
+              <!-- LED + Motor -->
+              <circle cx="355" cy="95" r="${miniLabOn ? '34' : '0'}" fill="#f5a623" opacity="0.24"/>
+              <rect x="320" y="66" width="72" height="58" rx="12" fill="#1d222b" stroke="${miniLabOn ? '#38bdf8' : '#475569'}" stroke-width="2.5"/>
+              <text x="356" y="102" text-anchor="middle" fill="#fff" font-size="22">${miniLabOn ? '💡' : '🔌'}</text>
+            </svg>
+            <div class="mini-bench-controls">
+              <button class="btn btn-sm ${miniLabOn ? 'btn-success' : 'btn-outline'}" id="mini-lab-toggle">
+                ${miniLabOn ? '🟢 Switch: ON (Flowing!)' : '⚪ Switch: OFF (Tap to Close)'}
+              </button>
+              <button class="btn btn-primary btn-sm" data-nav="build" data-sub="free">Open Full RoboLab →</button>
+            </div>
+          </div>
+          <div>
+            <span class="badge" style="background:rgba(56,189,248,0.16);color:#bae6fd;">🔧 Interactive RoboLab</span>
+            <h2 class="band-title mt-2" style="color:#fdf9f0;">Wire Real Components. Zero Smoke.</h2>
+            <p style="color:#cbd5e1;margin-top:10px;font-size:0.98rem;">
+              Drag batteries, motors, LEDs, resistors, and SparkUno brains onto your virtual workbench. Watch electricity flow in real time and catch mistakes safely.
+            </p>
+            <div class="row mt-3">
+              <button class="btn btn-primary" data-nav="build" data-sub="free">Launch Free Build</button>
+              <button class="btn btn-outline" style="background:transparent;color:#fdf9f0;border-color:#475569;" data-nav="learn" data-sub="flashcards">Browse 12 Parts</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <button class="pillar-card pillar-sim" data-nav="build" data-sub="lesson">
-            <div class="pillar-icon">⚡</div>
-            <h3>Simulate</h3>
-            <p>Test your circuits in farms, classrooms, and streets.</p>
-            <span class="pillar-arrow">Run lab →</span>
-          </button>
+      <!-- 3. MEET SPARKY AI MENTOR -->
+      <section class="home-band">
+        <div class="home-inner">
+          <div class="sparky-chat-box">
+            <div>${global.RSBrand.mascotSVG('happy', 120)}</div>
+            <div>
+              <span class="badge badge-violet">🤖 Meet Sparky · AI Mentor</span>
+              <h2 style="font-size:1.45rem;color:var(--navy);margin-top:6px;">Your Friendly Lab Buddy — Always Ready to Help</h2>
+              <div class="card mt-2" id="home-sparky-reply" style="background:var(--bg-soft);border-color:var(--border-strong);font-weight:700;font-size:0.94rem;">
+                "Tap any question below and I'll explain it simply — no confusing jargon!"
+              </div>
+              <div class="sparky-chips">
+                <button class="sparky-chip" data-ask="flow">⚡ How does a circuit work?</button>
+                <button class="sparky-chip" data-ask="resistor">💡 Why use a resistor?</button>
+                <button class="sparky-chip" data-ask="mistake">🔥 What if I wire it wrong?</button>
+                <button class="sparky-chip" id="home-open-mentor">💬 Chat with Sparky in Lab →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <button class="pillar-card pillar-ai" id="home-ai-mentor">
-            <div class="pillar-icon">🤖</div>
-            <h3>AI Mentor</h3>
-            <p>Get friendly step-by-step hints from Sparky anytime.</p>
-            <span class="pillar-arrow">Ask Sparky →</span>
-          </button>
+      <!-- 4. BUILD FOR INDIA MISSIONS -->
+      <section class="home-band home-band-warm">
+        <div class="home-inner">
+          <div class="band-head">
+            <div>
+              <span class="badge badge-green">🇮🇳 Build for India</span>
+              <h2 class="band-title mt-1">Solve Real Indian Challenges with Robotics</h2>
+            </div>
+          </div>
+          <div class="india-grid">
+            <button class="india-card" data-launch-home-lvl="1">
+              <svg class="india-scene" viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice">
+                <rect width="260" height="110" fill="#2f855a"/>
+                <polygon points="0,78 70,28 150,78" fill="#1d4d35"/>
+                <polygon points="110,78 190,22 260,78" fill="#22543d"/>
+                <circle cx="215" cy="28" r="14" fill="#f5a623"/>
+                <path d="M0 78 Q130 68 260 78 L260 110 L0 110 Z" fill="#48a878"/>
+                <text x="130" y="96" text-anchor="middle" font-size="22">🌾🤖</text>
+              </svg>
+              <div class="india-card-body">
+                <strong>Smart Farming</strong>
+                <span class="muted" style="font-size:0.84rem;">Build automated farm gates & irrigation motor circuits.</span>
+              </div>
+            </button>
+
+            <button class="india-card" data-launch-home-lvl="7">
+              <svg class="india-scene" viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice">
+                <rect width="260" height="110" fill="#1e293b"/>
+                <rect x="24" y="34" width="36" height="56" fill="#334155"/>
+                <rect x="74" y="20" width="44" height="70" fill="#475569"/>
+                <rect x="136" y="32" width="40" height="58" fill="#334155"/>
+                <rect x="192" y="24" width="44" height="66" fill="#475569"/>
+                <rect x="0" y="88" width="260" height="22" fill="#0f172a"/>
+                <text x="130" y="94" text-anchor="middle" font-size="22">🚦📡</text>
+              </svg>
+              <div class="india-card-body">
+                <strong>Smart Cities</strong>
+                <span class="muted" style="font-size:0.84rem;">Use ultrasonic sensors for safer city crossings & traffic.</span>
+              </div>
+            </button>
+
+            <button class="india-card" data-launch-home-lvl="5">
+              <svg class="india-scene" viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice">
+                <rect width="260" height="110" fill="#1d4ed8"/>
+                <circle cx="48" cy="28" r="14" fill="#fde68a"/>
+                <path d="M0 72 Q65 58 130 72 T260 72 L260 110 L0 110 Z" fill="#38bdf8"/>
+                <text x="130" y="94" text-anchor="middle" font-size="22">💧💡</text>
+              </svg>
+              <div class="india-card-body">
+                <strong>Water Conservation</strong>
+                <span class="muted" style="font-size:0.84rem;">Share power across pump motors & tank alert lights.</span>
+              </div>
+            </button>
+
+            <button class="india-card" data-launch-home-lvl="8">
+              <svg class="india-scene" viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice">
+                <rect width="260" height="110" fill="#14171d"/>
+                <circle cx="45" cy="26" r="2" fill="#fff"/>
+                <circle cx="190" cy="22" r="2" fill="#bae6fd"/>
+                <circle cx="215" cy="36" r="18" fill="#f07b22"/>
+                <text x="130" y="88" text-anchor="middle" font-size="26">🚀🤖</text>
+              </svg>
+              <div class="india-card-body">
+                <strong>Space & Rovers</strong>
+                <span class="muted" style="font-size:0.84rem;">Combine SparkUno + sensors for an autonomous rover!</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SIMULATION ARENA -->
+      <section class="home-band home-band-dark">
+        <div class="home-inner">
+          <div class="band-head">
+            <div>
+              <span class="badge" style="background:rgba(104,211,145,0.18);color:#68d391;">🛰️ Simulation Arena</span>
+              <h2 class="band-title mt-1" style="color:#fdf9f0;">Watch Robots Explore Virtual Worlds</h2>
+            </div>
+            <button class="btn btn-primary btn-sm" data-nav="build" data-sub="lesson">Build Your Own Rover →</button>
+          </div>
+          <div class="arena-box">
+            <div class="arena-tabs">
+              <button class="arena-tab ${arenaEnv === 'farm' ? 'active' : ''}" data-arena="farm">🌾 Smart Farm</button>
+              <button class="arena-tab ${arenaEnv === 'city' ? 'active' : ''}" data-arena="city">🚦 City Street</button>
+              <button class="arena-tab ${arenaEnv === 'space' ? 'active' : ''}" data-arena="space">🚀 Space Launchpad</button>
+            </div>
+            <div class="arena-stage" id="home-arena-stage">${arenaSVG(arenaEnv)}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ACHIEVEMENTS & MILESTONES -->
+      <section class="home-band">
+        <div class="home-inner">
+          <div class="band-head">
+            <div>
+              <span class="badge badge-amber">🏆 Achievements</span>
+              <h2 class="band-title mt-1">Earn XP, Streaks & Collectible Badges</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" data-nav="learn" data-sub="dashboard">My Explorer Profile →</button>
+          </div>
+
+          <div class="card mb-3">
+            <div class="space-between mb-2">
+              <strong>Your Progress: ${st.completedLevels.length} / ${global.RSData.LEVELS.length} Missions (${overallPct}%)</strong>
+              <span class="xp-chip">⚡ ${st.xp} XP · 🔥 ${st.streak} Day Streak</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.max(6, overallPct)}%;"></div></div>
+          </div>
+
+          <div class="ach-showcase-grid">
+            ${global.RSData.BADGES.map((b) => `
+              <div class="ach-card ${st.badges.includes(b.id) ? 'earned' : ''}">
+                <span class="ach-icon">${b.icon}</span>
+                <div class="ach-name">${esc(b.name)}</div>
+                <div class="ach-desc">${esc(b.desc)}</div>
+              </div>
+            `).join('')}
+          </div>
         </div>
       </section>
     `;
@@ -80,8 +400,10 @@
     const moods = ['wave', 'happy', 'thinking', 'oops', 'proud'];
     const setMood = (m) => {
       document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('active', b.dataset.mood === m));
-      document.getElementById('hero-mascot-svg').innerHTML = global.RSBrand.mascotSVG(m, 176);
-      document.getElementById('hero-mascot-bubble').textContent = global.RSBrand.MOODS[m].text;
+      const svgEl = document.getElementById('hero-mascot-svg');
+      const bubEl = document.getElementById('hero-mascot-bubble');
+      if (svgEl) svgEl.innerHTML = global.RSBrand.mascotSVG(m, 176);
+      if (bubEl) bubEl.textContent = global.RSBrand.MOODS[m].text;
     };
 
     document.querySelectorAll('[data-mood]').forEach((btn) => {
@@ -92,15 +414,48 @@
     if (svgWrap) {
       svgWrap.onclick = () => {
         const active = document.querySelector('.mood-btn.active')?.dataset.mood || 'wave';
-        const next = moods[(moods.indexOf(active) + 1) % moods.length];
-        setMood(next);
+        setMood(moods[(moods.indexOf(active) + 1) % moods.length]);
       };
     }
 
-    const aiCard = document.getElementById('home-ai-mentor');
-    if (aiCard) {
-      aiCard.onclick = () => global.RSApp.navigate('build', { mode: 'lesson', tab: 'mentor' });
+    const miniToggle = document.getElementById('mini-lab-toggle');
+    if (miniToggle) {
+      miniToggle.onclick = () => {
+        miniLabOn = !miniLabOn;
+        global.RSApp.render();
+      };
     }
+
+    const sparkyReplies = {
+      flow: '⚡ "Think of electricity like water in a loop! It leaves Battery (+), spins your motor or lights an LED, and returns to Battery (−)."',
+      resistor: '💡 "An LED is tiny and delicate! A 220Ω resistor acts like a gentle speed bump so the LED glows brightly without burning out."',
+      mistake: '🔥 "Don’t worry! RoboLab catches short circuits and swapped wires safely with fun sparks — and you earn bonus XP when you fix them!"',
+    };
+    document.querySelectorAll('[data-ask]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-ask]').forEach((b) => b.classList.toggle('active', b === btn));
+        const box = document.getElementById('home-sparky-reply');
+        if (box) box.textContent = sparkyReplies[btn.dataset.ask] || '';
+      };
+    });
+
+    const openMentor = document.getElementById('home-open-mentor');
+    if (openMentor) {
+      openMentor.onclick = () => global.RSApp.navigate('build', { mode: 'lesson', tab: 'mentor' });
+    }
+
+    document.querySelectorAll('[data-launch-home-lvl]').forEach((btn) => {
+      btn.onclick = () => global.RSApp.openLevelPreview(Number(btn.dataset.launchHomeLvl));
+    });
+
+    document.querySelectorAll('[data-arena]').forEach((btn) => {
+      btn.onclick = () => {
+        arenaEnv = btn.dataset.arena;
+        document.querySelectorAll('[data-arena]').forEach((b) => b.classList.toggle('active', b === btn));
+        const stage = document.getElementById('home-arena-stage');
+        if (stage) stage.innerHTML = arenaSVG(arenaEnv);
+      };
+    });
   }
 
   /* ---------------- 2. STUDENT DASHBOARD ---------------- */
