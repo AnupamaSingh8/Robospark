@@ -7,11 +7,11 @@
 (function (global) {
   const I18N = {
     en: {
-      tagline: 'Small Sparks. Extraordinary Innovations.',
+      tagline: 'Little Sparks. Big Innovations.',
       navHome: 'Home',
       navLearn: 'Learn',
       navBuild: 'Build',
-      startLearning: 'Start Your Adventure',
+      startLearning: 'Start Learning',
       tryLab: 'Explore RoboLab',
       continueLearning: 'Continue Learning',
       run: 'Run',
@@ -670,40 +670,12 @@
     },
   };
 
-  const WORLDS = [
-    {
-      tier: 'Beginner',
-      name: 'World 1: Green Meadows & Classrooms',
-      subtitle: 'Learn loops, polarity, and safe LEDs in everyday Indian scenes.',
-      bg: 'linear-gradient(135deg, #2f855a 0%, #f07b22 100%)',
-      icon: '🌾',
-      levelIds: [0, 1, 2],
-    },
-    {
-      tier: 'Intermediate',
-      name: 'World 2: Smart Cities & Water Labs',
-      subtitle: 'Master circuit safety, buzzers, and multi-part breadboards.',
-      bg: 'linear-gradient(135deg, #1d4ed8 0%, #2f855a 100%)',
-      icon: '🚦',
-      levelIds: [3, 4, 5],
-    },
-    {
-      tier: 'Advanced',
-      name: 'World 3: Space & Future Rovers',
-      subtitle: 'Program SparkUno brains, motor drivers, and obstacle sensors.',
-      bg: 'linear-gradient(135deg, #14171d 0%, #2563eb 65%, #f07b22 100%)',
-      icon: '🚀',
-      levelIds: [6, 7, 8],
-    },
-  ];
-
   global.RSData = {
     I18N,
     WIRE_COLORS,
     COMPONENTS,
     COMPONENT_MAP,
     LEVELS,
-    WORLDS,
     BADGES,
     CIRCUIT_PRESETS,
   };
