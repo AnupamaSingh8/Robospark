@@ -50,32 +50,6 @@
       <div class="page-wrap">
         <div class="section-header">
           <div>
-            <span class="badge badge-amber">Why RoboSpark?</span>
-            <h2 class="section-title mt-1">Solving the hardest part of starting robotics</h2>
-            <p class="section-sub">Most students want to build robots, but hit three walls on day one. RoboSpark clears them all.</p>
-          </div>
-        </div>
-
-        <div class="problem-grid">
-          <div class="problem-card">
-            <div class="icon-box" style="background:#ffe4e6;">💸</div>
-            <h3>Hardware kits are expensive</h3>
-            <p class="muted mt-1">Schools and families spend \$80–\$200 just to buy parts for one team. RoboSpark gives every student a full lab on any browser.</p>
-          </div>
-          <div class="problem-card">
-            <div class="icon-box" style="background:#fef3c7;">💥</div>
-            <h3>Fear of breaking components</h3>
-            <p class="muted mt-1">Beginners worry about short circuits and smoke. Here, you can even <em>break circuits on purpose</em> to learn why safety rules exist!</p>
-          </div>
-          <div class="problem-card">
-            <div class="icon-box" style="background:#e0ebff;">🤷</div>
-            <h3>Confusing manuals & errors</h3>
-            <p class="muted mt-1">When a real circuit fails, it just sits there silently. Sparky highlights the exact bad wire and guides you with simple hints.</p>
-          </div>
-        </div>
-
-        <div class="section-header mt-4">
-          <div>
             <span class="badge badge-blue">Two Clear Modes</span>
             <h2 class="section-title mt-1">Learn · Build</h2>
             <p class="section-sub">Every feature is neatly separated so absolute beginners never feel overwhelmed.</p>
