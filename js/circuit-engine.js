@@ -583,7 +583,7 @@
       });
     }
 
-    // Compute Robot Arena hardware bridge state
+    // Compute summary hardware state
     const autonomousReady =
       poweredMcus.size > 0 &&
       !!activeUltrasonic &&
@@ -609,7 +609,7 @@
         : anyMotorForward
           ? 'Drive Motor wired forward! Add SparkUno + Ultrasonic + Driver for autonomous obstacle avoidance.'
           : anyMotorReverse
-            ? 'Drive Motor wired in reverse! Test backward driving in the Arena.'
+            ? 'Drive Motor wired in reverse!'
             : 'No powered drive motor yet — finish your circuit in RoboLab first.',
     };
 
@@ -649,7 +649,7 @@
       lessonMessage = `SparkUno is reading the Ultrasonic Sensor (${activeUltrasonic.part.distanceCm ?? 35} cm)!`;
     } else if (goalKey === 'autonomous_rover' && autonomousReady) {
       lessonComplete = true;
-      lessonMessage = 'INCREDIBLE! Your Autonomous Rover circuit is complete — click "Test in Arena"!';
+      lessonMessage = 'INCREDIBLE! Your Autonomous Rover circuit is complete!';
     }
 
     // Choose headline status & message

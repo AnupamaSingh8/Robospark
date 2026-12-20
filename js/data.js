@@ -2,17 +2,15 @@
    RoboSpark — Data Catalog
    - 12 Hardware Components + Flashcards + SVG Illustrations
    - 9-Level Interactive Roadmap (Beginner / Intermediate / Advanced)
-   - Quizzes, Badges, Teacher Demo Data, Multilingual Dictionary
+   - Quizzes, Badges, Multilingual Dictionary
    ============================================================ */
 (function (global) {
   const I18N = {
     en: {
-      tagline: 'Learn · Build · Simulate Robotics',
+      tagline: 'Learn & Build Robotics',
       navHome: 'Home',
       navLearn: 'Learn',
       navBuild: 'Build',
-      navSim: 'Simulate',
-      navTeacher: 'Schools',
       startLearning: 'Start Learning',
       tryLab: 'Try RoboLab',
       continueLearning: 'Continue Learning',
@@ -22,12 +20,10 @@
       freeBuild: 'Free Build',
     },
     hi: {
-      tagline: 'सीखें · बनाएं · रोबोटिक्स सिमुलेट करें',
+      tagline: 'रोबोटिक्स सीखें और बनाएं',
       navHome: 'होम',
       navLearn: 'सीखें',
       navBuild: 'बनाएं',
-      navSim: 'सिमुलेट',
-      navTeacher: 'स्कूल',
       startLearning: 'सीखना शुरू करें',
       tryLab: 'रोबोलैब चलाएं',
       continueLearning: 'आगे सीखें',
@@ -37,12 +33,10 @@
       freeBuild: 'फ्री बिल्ड',
     },
     es: {
-      tagline: 'Aprende · Construye · Simula Robótica',
+      tagline: 'Aprende y Construye Robótica',
       navHome: 'Inicio',
       navLearn: 'Aprender',
       navBuild: 'Construir',
-      navSim: 'Simular',
-      navTeacher: 'Escuelas',
       startLearning: 'Empezar',
       tryLab: 'Probar RoboLab',
       continueLearning: 'Seguir aprendiendo',
@@ -291,7 +285,7 @@
         uses: 'Line-following robots, TV remotes, automatic hand-sanitizers.',
         example: 'Power VCC/GND, connect OUT to SparkUno or a buzzer alert.',
         mistake: 'Bright sunlight can confuse IR sensors because sunlight contains infrared.',
-        safety: 'IR light is invisible to human eyes; test it inside RoboLab or the Arena.',
+        safety: 'IR light is invisible to human eyes; test it safely inside RoboLab.',
         svg: `<svg viewBox="0 0 180 90" width="168" height="84"><rect x="36" y="20" width="108" height="50" rx="8" fill="#0f766e" stroke="#5eead4" stroke-width="2.5"/><circle cx="136" cy="34" r="9" fill="#e2e8f0"/><circle cx="136" cy="56" r="9" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/><rect x="64" y="34" width="32" height="22" rx="4" fill="#3b82f6"/></svg>`,
       },
     },
@@ -588,7 +582,7 @@
       tier: 'Advanced',
       title: 'Autonomous Rover Brain',
       xp: 300,
-      summary: 'Combine Battery + SparkUno + Motor Driver + Motor + Ultrasonic Sensor — then launch it in the Robot Arena!',
+      summary: 'Combine Battery + SparkUno + Motor Driver + Motor + Ultrasonic Sensor into a complete rover circuit.',
       objectives: [
         'Power SparkUno, Ultrasonic Sensor, and Motor Driver from 6V',
         'Connect Ultrasonic SIG → SparkUno S1',
@@ -624,39 +618,10 @@
     { id: 'safety_star', icon: '🛡️', name: 'Safety Hero', desc: 'Finish the Safety Lab' },
     { id: 'quiz_whiz', icon: '🧠', name: 'Quiz Whiz', desc: 'Ace 3 lesson quizzes' },
     { id: 'builder', icon: '🏗️', name: 'Free Builder', desc: 'Save a Free Build project' },
-    { id: 'arena_champ', icon: '🏆', name: 'Arena Champ', desc: 'Beat Obstacle Avoidance' },
     { id: 'streak_3', icon: '🔥', name: 'On a Roll', desc: 'Reach a 2+ day streak' },
   ];
 
-  // Demo classroom data for Teachers / Schools view
-  const DEMO_CLASSROOMS = [
-    {
-      id: 'cls_6a',
-      name: 'Grade 6A — Robotics Club',
-      code: 'SPARK-6A',
-      assignedLevel: 2,
-      students: [
-        { name: 'Aarav Patel', completed: 5, xp: 680, quizAvg: 92, lastActive: 'Today' },
-        { name: 'Maya Lin', completed: 4, xp: 540, quizAvg: 88, lastActive: 'Today' },
-        { name: 'Leo García', completed: 3, xp: 410, quizAvg: 80, lastActive: 'Yesterday' },
-        { name: 'Zara Khan', completed: 6, xp: 810, quizAvg: 95, lastActive: 'Today' },
-        { name: 'Noah Brooks', completed: 2, xp: 240, quizAvg: 75, lastActive: '2 days ago' },
-      ],
-    },
-    {
-      id: 'cls_8b',
-      name: 'Grade 8B — Maker Lab',
-      code: 'MAKER-8B',
-      assignedLevel: 6,
-      students: [
-        { name: 'Diya Sharma', completed: 8, xp: 1120, quizAvg: 96, lastActive: 'Today' },
-        { name: 'Ethan Kim', completed: 7, xp: 940, quizAvg: 90, lastActive: 'Today' },
-        { name: 'Sofia Rossi', completed: 5, xp: 620, quizAvg: 84, lastActive: 'Yesterday' },
-      ],
-    },
-  ];
-
-  // Working presets for quick demos & robot simulator
+  // Working presets for quick demos
   const CIRCUIT_PRESETS = {
     simple_motor: {
       name: '6V Motor + Switch',
@@ -685,7 +650,7 @@
       ],
     },
     autonomous_rover: {
-      name: 'Autonomous Rover (Ready for Arena)',
+      name: 'Autonomous Rover Circuit',
       parts: [
         { id: 'bat_1', type: 'battery', x: 50, y: 200, volts: 6 },
         { id: 'ult_1', type: 'ultrasonic', x: 230, y: 60, distanceCm: 28 },
@@ -720,7 +685,6 @@
     COMPONENT_MAP,
     LEVELS,
     BADGES,
-    DEMO_CLASSROOMS,
     CIRCUIT_PRESETS,
   };
 })(window);

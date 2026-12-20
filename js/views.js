@@ -1,6 +1,6 @@
 /* ============================================================
    RoboSpark — Page Views
-   Landing · Dashboard · Roadmap · Flashcards · Teachers/Schools
+   Landing · Dashboard · Roadmap · Flashcards
    ============================================================ */
 (function (global) {
   function esc(str) {
@@ -17,14 +17,13 @@
         <div class="hero-inner">
           <div>
             <div class="hero-kicker">⚡ Built for school students & absolute beginners</div>
-            <h1>Learn, Build & Simulate <span>Real Robotics</span> — Safely.</h1>
+            <h1>Learn & Build <span>Real Robotics</span> — Safely.</h1>
             <p class="lead">
-              No expensive kits. No tangled cables. No burned motors. Build circuits on a virtual bench, get friendly hints from Sparky AI, and drive your own robot in our 2D Arena!
+              No expensive kits. No tangled cables. No burned motors. Build circuits on a virtual bench and get friendly step-by-step hints from Sparky AI!
             </p>
             <div class="hero-actions">
               <button class="btn btn-primary btn-lg" data-nav="learn" data-sub="roadmap">🚀 ${t('startLearning')}</button>
               <button class="btn btn-spark btn-lg" data-nav="build" data-sub="free">🧰 ${t('tryLab')}</button>
-              <button class="btn btn-outline btn-lg" data-nav="simulate">🤖 Open Arena</button>
             </div>
             <div class="hero-stats">
               <div class="hero-stat"><strong>12 Parts</strong><span>Battery to SparkUno</span></div>
@@ -77,8 +76,8 @@
 
         <div class="section-header mt-4">
           <div>
-            <span class="badge badge-blue">Three Clear Modes</span>
-            <h2 class="section-title mt-1">Learn · Build · Simulate</h2>
+            <span class="badge badge-blue">Two Clear Modes</span>
+            <h2 class="section-title mt-1">Learn · Build</h2>
             <p class="section-sub">Every feature is neatly separated so absolute beginners never feel overwhelmed.</p>
           </div>
         </div>
@@ -96,12 +95,6 @@
             <p class="muted">Drag 12 crisp vector components, pick wire colors, zoom, undo/redo, inspect voltages, and get live hints from Sparky AI.</p>
             <button class="btn btn-outline btn-sm mt-2" style="align-self:flex-start;" data-nav="build" data-sub="free">Open RoboLab →</button>
           </div>
-          <div class="mode-card">
-            <span class="badge badge-teal" style="align-self:flex-start;">03 · Simulate</span>
-            <h3 style="font-size:1.3rem;">🤖 2D Robot Arena</h3>
-            <p class="muted">Watch your validated circuit actually drive a wheeled rover, sweep ultrasonic sensors, and beat the obstacle course!</p>
-            <button class="btn btn-outline btn-sm mt-2" style="align-self:flex-start;" data-nav="simulate">Enter Robot Arena →</button>
-          </div>
         </div>
 
         <div class="section-header mt-4">
@@ -116,8 +109,8 @@
           <div class="card"><h3>🤖 Sparky AI Mentor</h3><p class="muted mt-1">Reads your exact circuit and current level, gives progressive hints without spoiling solutions, and uses kid-safe guardrails.</p></div>
           <div class="card"><h3>🏆 Gamified Learning</h3><p class="muted mt-1">XP, levels, achievement badges, daily streaks, confetti celebrations — plus bonus XP for fixing your own mistakes!</p></div>
           <div class="card"><h3>🧱 12 Hardware Parts</h3><p class="muted mt-1">Battery, Switch, DC Motor, LED, Resistor, Breadboard, Buzzer, Motor Driver, Ultrasonic, IR Sensor, Servo & SparkUno.</p></div>
-          <div class="card"><h3>💾 Save & Share Builds</h3><p class="muted mt-1">Create unrestricted circuits in Free Build, name them, save locally, and copy a single share link for classmates or teachers.</p></div>
-          <div class="card"><h3>🏫 School & Teacher Ready</h3><p class="muted mt-1">Classroom tracking, challenge assignments, affordable school pricing, EN/HI/ES languages, and low-bandwidth mode.</p></div>
+          <div class="card"><h3>💾 Save & Share Builds</h3><p class="muted mt-1">Create unrestricted circuits in Free Build, name them, save locally, and copy a single share link for friends.</p></div>
+          <div class="card"><h3>🌍 Fast & Multilingual</h3><p class="muted mt-1">Zero-dependency app with EN/HI/ES languages and a low-bandwidth mode that runs on any device.</p></div>
         </div>
       </div>
     `;
@@ -446,171 +439,10 @@
     }
   }
 
-  /* ---------------- 5. SCHOOL & TEACHER DASHBOARD ---------------- */
-  let selectedClassIdx = 0;
-
-  function renderTeacher() {
-    const st = global.RSState.get();
-    const cls = st.classrooms[selectedClassIdx] || st.classrooms[0];
-    const avgDone = cls.students.length
-      ? Math.round((cls.students.reduce((s, x) => s + x.completed, 0) / (cls.students.length * global.RSData.LEVELS.length)) * 100)
-      : 0;
-    const avgQuiz = cls.students.length
-      ? Math.round(cls.students.reduce((s, x) => s + x.quizAvg, 0) / cls.students.length)
-      : 0;
-
-    return `
-      <div class="page-wrap">
-        <div class="section-header">
-          <div>
-            <span class="badge badge-teal">🏫 School & Teacher Hub</span>
-            <h1 class="section-title mt-1">Teacher Dashboard</h1>
-            <p class="section-sub">Create classrooms, assign robotics challenges, monitor every student's progress, and switch languages or low-bandwidth mode.</p>
-          </div>
-          <button class="btn btn-primary btn-sm" id="tc-new-class">+ Create Classroom</button>
-        </div>
-
-        <div class="row mb-3">
-          ${st.classrooms.map((c, idx) => `
-            <button class="btn btn-sm ${idx === selectedClassIdx ? 'btn-primary' : 'btn-outline'}" data-tc-cls="${idx}">
-              ${esc(c.name)} (${c.students.length})
-            </button>
-          `).join('')}
-        </div>
-
-        <div class="stats-row">
-          <div class="stat-card"><div class="stat-label">Join Code</div><div class="stat-val" style="font-family:var(--font-mono);font-size:1.3rem;">${esc(cls.code)}</div></div>
-          <div class="stat-card"><div class="stat-label">Students</div><div class="stat-val">${cls.students.length}</div></div>
-          <div class="stat-card"><div class="stat-label">Avg Completion</div><div class="stat-val" style="color:var(--primary);">${avgDone}%</div></div>
-          <div class="stat-card"><div class="stat-label">Avg Quiz Score</div><div class="stat-val" style="color:var(--success);">${avgQuiz}%</div></div>
-        </div>
-
-        <div class="dash-grid">
-          <div class="card">
-            <div class="space-between mb-2">
-              <h3>📋 Student Progress — ${esc(cls.name)}</h3>
-              <div class="row">
-                <label style="font-size:0.78rem;font-weight:700;" for="tc-assign">Assigned:</label>
-                <select id="tc-assign" class="lang-select">
-                  ${global.RSData.LEVELS.map((l) => `<option value="${l.id}" ${cls.assignedLevel === l.id ? 'selected' : ''}>Level ${l.id + 1}: ${esc(l.title)}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-            <table class="teacher-table">
-              <thead><tr><th>Student</th><th>Levels</th><th>XP</th><th>Quiz Avg</th><th>Last Active</th></tr></thead>
-              <tbody>
-                ${cls.students.map((stu) => `
-                  <tr>
-                    <td><strong>${esc(stu.name)}</strong></td>
-                    <td>
-                      <div style="display:flex;align-items:center;gap:8px;">
-                        <div class="progress-track" style="width:90px;height:8px;"><div class="progress-fill" style="width:${Math.round((stu.completed / 9) * 100)}%;"></div></div>
-                        <span>${stu.completed}/9</span>
-                      </div>
-                    </td>
-                    <td>⚡ ${stu.xp}</td>
-                    <td><span class="badge ${stu.quizAvg >= 90 ? 'badge-green' : 'badge-amber'}">${stu.quizAvg}%</span></td>
-                    <td class="muted">${esc(stu.lastActive)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card">
-            <h3 class="mb-2">🌍 Accessibility & Low-Bandwidth Plan</h3>
-            <p class="muted" style="font-size:0.86rem;">RoboSpark is built with pure HTML/CSS/JS — zero heavy frameworks — so it runs smoothly even on older school Chromebooks and slow networks.</p>
-            <div class="mt-2">
-              <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px;">Interface Language</label>
-              <select id="tc-lang" class="lang-select" style="width:100%;padding:9px;">
-                <option value="en" ${st.lang === 'en' ? 'selected' : ''}>English (EN)</option>
-                <option value="hi" ${st.lang === 'hi' ? 'selected' : ''}>हिन्दी (HI)</option>
-                <option value="es" ${st.lang === 'es' ? 'selected' : ''}>Español (ES)</option>
-              </select>
-            </div>
-            <label class="row mt-2" style="cursor:pointer;font-size:0.86rem;font-weight:700;">
-              <input type="checkbox" id="tc-lowbw" ${st.lowBandwidth ? 'checked' : ''} />
-              Enable Low-Bandwidth Mode (no shadows/animations)
-            </label>
-            <p class="muted mt-2" style="font-size:0.78rem;">Offline plan: Cache via Service Worker + regional language packs for all 12 flashcards & 9 lessons.</p>
-          </div>
-        </div>
-
-        <div class="section-header mt-4">
-          <div>
-            <span class="badge badge-amber">Affordable Access Model</span>
-            <h2 class="section-title mt-1">Simple pricing designed for schools</h2>
-          </div>
-        </div>
-        <div class="pricing-grid">
-          <div class="price-card">
-            <span class="badge badge-gray">Students</span>
-            <h3 class="mt-1" style="font-size:1.8rem;">Free</h3>
-            <p class="muted mt-1" style="font-size:0.86rem;">All 12 flashcards, RoboLab, 9 levels, Sparky AI offline hints, Free Build & Robot Arena.</p>
-          </div>
-          <div class="price-card featured">
-            <span class="badge badge-blue">School Classroom</span>
-            <h3 class="mt-1" style="font-size:1.8rem;">\$1 <span style="font-size:0.9rem;color:var(--text-muted);">/ student / mo</span></h3>
-            <p class="muted mt-1" style="font-size:0.86rem;">Teacher dashboard, unlimited classrooms, challenge assignments, progress exports & cloud sync.</p>
-          </div>
-          <div class="price-card">
-            <span class="badge badge-teal">Public / Rural Grants</span>
-            <h3 class="mt-1" style="font-size:1.8rem;">Sponsored</h3>
-            <p class="muted mt-1" style="font-size:0.86rem;">Free offline USB/bundle deployment for low-bandwidth public schools in local languages.</p>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function bindTeacher() {
-    const st = global.RSState.get();
-    document.querySelectorAll('[data-tc-cls]').forEach((b) => {
-      b.onclick = () => { selectedClassIdx = Number(b.dataset.tcCls); global.RSApp.render(); };
-    });
-    document.getElementById('tc-new-class').onclick = () => {
-      const name = prompt('Enter new classroom name (e.g. Grade 7C — Inventors):');
-      if (!name || !name.trim()) return;
-      const code = 'RS-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      st.classrooms.push({
-        id: 'cls_' + Date.now(),
-        name: name.trim().slice(0, 48),
-        code,
-        assignedLevel: 0,
-        students: [
-          { name: st.studentName, completed: st.completedLevels.length, xp: st.xp, quizAvg: 90, lastActive: 'Today' },
-        ],
-      });
-      selectedClassIdx = st.classrooms.length - 1;
-      global.RSState.save();
-      global.RSApp.toast(`Created classroom "${name.trim()}" (${code})!`);
-      global.RSApp.render();
-    };
-    document.getElementById('tc-assign').onchange = (e) => {
-      const cls = st.classrooms[selectedClassIdx];
-      if (cls) {
-        cls.assignedLevel = Number(e.target.value);
-        global.RSState.save();
-        global.RSApp.toast(`Assigned Level ${cls.assignedLevel + 1} to ${cls.name}!`);
-      }
-    };
-    document.getElementById('tc-lang').onchange = (e) => {
-      st.lang = e.target.value;
-      global.RSState.save();
-      global.RSApp.render();
-    };
-    document.getElementById('tc-lowbw').onchange = (e) => {
-      st.lowBandwidth = e.target.checked;
-      document.body.classList.toggle('low-bandwidth', st.lowBandwidth);
-      global.RSState.save();
-    };
-  }
-
   global.RSViews = {
     renderHome, bindHome,
     renderDashboard, bindDashboard,
     renderRoadmap, bindRoadmap,
     renderFlashcards, bindFlashcards,
-    renderTeacher, bindTeacher,
   };
 })(window);

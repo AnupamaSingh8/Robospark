@@ -511,9 +511,14 @@ a {
   border-color: var(--spark);
 }
 
-.problem-grid, .feature-grid, .mode-grid {
+.problem-grid, .feature-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 .problem-card {
@@ -1021,74 +1026,6 @@ a {
   font-size: 0.82rem;
 }
 
-/* ---------- Robot Simulation Arena ---------- */
-.sim-grid {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 20px;
-  align-items: start;
-}
-.arena-wrap {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-#arena-canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #f0f6ff;
-}
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.telemetry-box {
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 9px;
-}
-.telemetry-box span { display: block; font-size: 0.7rem; color: var(--text-light); font-weight: 700; }
-.telemetry-box strong { font-size: 1rem; color: var(--navy); }
-
-/* ---------- Teacher Dashboard ---------- */
-.teacher-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-.teacher-table th, .teacher-table td {
-  padding: 11px 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-.teacher-table th {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  color: var(--text-light);
-  letter-spacing: 0.04em;
-  background: var(--surface-alt);
-}
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.price-card {
-  border: 2px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  background: var(--surface);
-}
-.price-card.featured {
-  border-color: var(--primary);
-  background: #f5f9ff;
-}
-
 /* ---------- Modals & Toasts ---------- */
 .modal-backdrop {
   position: fixed;
@@ -1194,12 +1131,11 @@ a {
   .lab-shell {
     grid-template-columns: 200px 1fr 270px;
   }
-  .sim-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; padding: 36px 18px 44px; }
-  .problem-grid, .feature-grid, .mode-grid, .roadmap-grid, .pricing-grid {
+  .problem-grid, .feature-grid, .mode-grid, .roadmap-grid {
     grid-template-columns: 1fr 1fr;
   }
   .dash-grid { grid-template-columns: 1fr; }
@@ -1233,9 +1169,8 @@ a {
     flex-wrap: wrap;
     box-shadow: var(--shadow-md);
   }
-  .problem-grid, .feature-grid, .mode-grid, .roadmap-grid, .pricing-grid {
+  .problem-grid, .feature-grid, .mode-grid, .roadmap-grid {
     grid-template-columns: 1fr;
   }
   .stats-row { grid-template-columns: 1fr 1fr; }
-  .teacher-table { display: block; overflow-x: auto; }
 }

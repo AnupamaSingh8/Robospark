@@ -1,7 +1,7 @@
 /* ============================================================
    RoboSpark — Persistent State & Gamification Store
    Safe localStorage wrapper with XP, streaks, badges, projects,
-   classrooms, language, low-bandwidth mode & share links.
+   language, low-bandwidth mode & share links.
    ============================================================ */
 (function (global) {
   const STORAGE_KEY = 'robospark_v3_state';
@@ -33,22 +33,6 @@
           data: global.RSData.CIRCUIT_PRESETS.simple_motor,
         },
       ],
-      classrooms: JSON.parse(JSON.stringify(global.RSData.DEMO_CLASSROOMS)),
-      lastValidatedRobotState: {
-        powered: false,
-        motorDir: 'stop',
-        hasLed: false,
-        hasBuzzer: false,
-        hasUltrasonic: false,
-        hasIR: false,
-        hasServo: false,
-        servoAngle: 90,
-        hasDriver: false,
-        hasMcu: false,
-        autonomous: false,
-        sensorDistanceCm: 42,
-        summary: 'Build a circuit in RoboLab and press Run, or load the Autonomous Rover preset.',
-      },
       aiApiKey: '',
     };
   }
