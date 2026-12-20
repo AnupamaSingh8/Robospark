@@ -16,22 +16,27 @@
       <section class="hero">
         <div class="hero-inner">
           <div>
-            <div class="hero-kicker">✨ Virtual Robotics Lab for Young Innovators</div>
-            <h1 class="hero-title">Robo<span>Spark</span></h1>
-            <div class="hero-motto">Little Sparks. Big Innovations.</div>
+            <div class="hero-kicker">⚡ Built for school students & absolute beginners</div>
+            <h1>Learn & Build <span>Real Robotics</span> — Safely.</h1>
             <p class="lead">
-              Learn robotics. Build robots. Bring your ideas to life.
+              No expensive kits. No tangled cables. No burned motors. Build circuits on a virtual bench and get friendly step-by-step hints from Sparky AI!
             </p>
             <div class="hero-actions">
               <button class="btn btn-primary btn-lg" data-nav="learn" data-sub="roadmap">🚀 ${t('startLearning')}</button>
-              <button class="btn btn-spark btn-lg" data-nav="build" data-sub="free">🔧 ${t('tryLab')}</button>
+              <button class="btn btn-spark btn-lg" data-nav="build" data-sub="free">🧰 ${t('tryLab')}</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>12 Parts</strong><span>Battery to SparkUno</span></div>
+              <div class="hero-stat"><strong>9 Levels</strong><span>Beginner → Advanced</span></div>
+              <div class="hero-stat"><strong>0% Risk</strong><span>Safe fault sparks</span></div>
+              <div class="hero-stat"><strong>Offline-Ready</strong><span>Low-bandwidth mode</span></div>
             </div>
           </div>
 
           <div class="hero-visual">
             <div class="mascot-stage">
               <div class="mascot-bubble" id="hero-mascot-bubble">${global.RSBrand.MOODS.wave.text}</div>
-              <div class="mascot-svg-wrap" id="hero-mascot-svg" title="Tap Sparky!">${global.RSBrand.mascotSVG('wave', 176)}</div>
+              <div class="mascot-svg-wrap" id="hero-mascot-svg">${global.RSBrand.mascotSVG('wave', 176)}</div>
               <div class="mascot-mood-row">
                 ${['wave', 'happy', 'thinking', 'oops', 'proud'].map((m) => `
                   <button class="mood-btn ${m === 'wave' ? 'active' : ''}" data-mood="${m}">${m}</button>
@@ -42,65 +47,58 @@
         </div>
       </section>
 
-      <section class="pillars-section" aria-label="Explore RoboSpark">
-        <div class="pillars-grid">
-          <button class="pillar-card pillar-learn" data-nav="learn" data-sub="roadmap">
-            <div class="pillar-icon">📚</div>
-            <h3>Learn</h3>
-            <p>Fun bite-sized levels and interactive flashcards.</p>
-            <span class="pillar-arrow">Start path →</span>
-          </button>
-
-          <button class="pillar-card pillar-build" data-nav="build" data-sub="free">
-            <div class="pillar-icon">🔧</div>
-            <h3>Build</h3>
-            <p>Wire batteries, motors, lights, and sensors safely.</p>
-            <span class="pillar-arrow">Open bench →</span>
-          </button>
-
-          <button class="pillar-card pillar-sim" data-nav="build" data-sub="lesson">
-            <div class="pillar-icon">⚡</div>
-            <h3>Simulate</h3>
-            <p>Test your circuits in farms, classrooms, and streets.</p>
-            <span class="pillar-arrow">Run lab →</span>
-          </button>
-
-          <button class="pillar-card pillar-ai" id="home-ai-mentor">
-            <div class="pillar-icon">🤖</div>
-            <h3>AI Mentor</h3>
-            <p>Get friendly step-by-step hints from Sparky anytime.</p>
-            <span class="pillar-arrow">Ask Sparky →</span>
-          </button>
+      <div class="page-wrap">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-blue">Two Clear Modes</span>
+            <h2 class="section-title mt-1">Learn · Build</h2>
+            <p class="section-sub">Every feature is neatly separated so absolute beginners never feel overwhelmed.</p>
+          </div>
         </div>
-      </section>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <span class="badge badge-blue" style="align-self:flex-start;">01 · Learn</span>
+            <h3 style="font-size:1.3rem;">📚 Guided Roadmap & Flashcards</h3>
+            <p class="muted">Flip interactive hardware flashcards, track XP & streaks on your dashboard, unlock 9 levels, and ace mini quizzes.</p>
+            <button class="btn btn-outline btn-sm mt-2" style="align-self:flex-start;" data-nav="learn" data-sub="roadmap">Explore Learn Mode →</button>
+          </div>
+          <div class="mode-card">
+            <span class="badge badge-amber" style="align-self:flex-start;">02 · Build</span>
+            <h3 style="font-size:1.3rem;">🔧 Interactive RoboLab</h3>
+            <p class="muted">Drag 12 crisp vector components, pick wire colors, zoom, undo/redo, inspect voltages, and get live hints from Sparky AI.</p>
+            <button class="btn btn-outline btn-sm mt-2" style="align-self:flex-start;" data-nav="build" data-sub="free">Open RoboLab →</button>
+          </div>
+        </div>
+
+        <div class="section-header mt-4">
+          <div>
+            <span class="badge badge-violet">Everything Included</span>
+            <h2 class="section-title mt-1">Packed with beginner-friendly superpowers</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="card"><h3>⚡ Live Fault Detection</h3><p class="muted mt-1">Detects short circuits, open switches, reversed polarity, overvoltage, and missing LED resistors with animated sparks.</p></div>
+          <div class="card"><h3>🤖 Sparky AI Mentor</h3><p class="muted mt-1">Reads your exact circuit and current level, gives progressive hints without spoiling solutions, and uses kid-safe guardrails.</p></div>
+          <div class="card"><h3>🏆 Gamified Learning</h3><p class="muted mt-1">XP, levels, achievement badges, daily streaks, confetti celebrations — plus bonus XP for fixing your own mistakes!</p></div>
+          <div class="card"><h3>🧱 12 Hardware Parts</h3><p class="muted mt-1">Battery, Switch, DC Motor, LED, Resistor, Breadboard, Buzzer, Motor Driver, Ultrasonic, IR Sensor, Servo & SparkUno.</p></div>
+          <div class="card"><h3>💾 Save & Share Builds</h3><p class="muted mt-1">Create unrestricted circuits in Free Build, name them, save locally, and copy a single share link for friends.</p></div>
+          <div class="card"><h3>🌍 Fast & Multilingual</h3><p class="muted mt-1">Zero-dependency app with EN/HI/ES languages and a low-bandwidth mode that runs on any device.</p></div>
+        </div>
+      </div>
     `;
   }
 
   function bindHome() {
-    const moods = ['wave', 'happy', 'thinking', 'oops', 'proud'];
-    const setMood = (m) => {
-      document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('active', b.dataset.mood === m));
-      document.getElementById('hero-mascot-svg').innerHTML = global.RSBrand.mascotSVG(m, 176);
-      document.getElementById('hero-mascot-bubble').textContent = global.RSBrand.MOODS[m].text;
-    };
-
     document.querySelectorAll('[data-mood]').forEach((btn) => {
-      btn.onclick = () => setMood(btn.dataset.mood);
-    });
-
-    const svgWrap = document.getElementById('hero-mascot-svg');
-    if (svgWrap) {
-      svgWrap.onclick = () => {
-        const active = document.querySelector('.mood-btn.active')?.dataset.mood || 'wave';
-        const next = moods[(moods.indexOf(active) + 1) % moods.length];
-        setMood(next);
+      btn.onclick = () => {
+        const m = btn.dataset.mood;
+        document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('hero-mascot-svg').innerHTML = global.RSBrand.mascotSVG(m, 176);
+        document.getElementById('hero-mascot-bubble').textContent = global.RSBrand.MOODS[m].text;
       };
-    }
-
-    const aiCard = document.getElementById('home-ai-mentor');
-    if (aiCard) {
-      aiCard.onclick = () => global.RSApp.navigate('build', { mode: 'lesson', tab: 'mentor' });
-    }
+    });
   }
 
   /* ---------------- 2. STUDENT DASHBOARD ---------------- */
@@ -285,34 +283,31 @@
             <div class="tier-block">
               <div class="tier-header">
                 <span class="badge ${tier.color}">${tier.key}</span>
-                <span class="muted" style="font-size:0.9rem;font-weight:700;">${tier.desc}</span>
+                <span class="muted" style="font-size:0.88rem;font-weight:600;">${tier.desc}</span>
               </div>
-              <div class="duo-path">
-                ${list.map((l, idx) => {
+              <div class="roadmap-grid">
+                ${list.map((l) => {
                   const done = st.completedLevels.includes(l.id);
                   const unlocked = global.RSState.isLevelUnlocked(l.id);
                   const qDone = st.quizPassed.includes(l.id);
-                  const offsetCls = idx % 3 === 1 ? 'offset-right' : idx % 3 === 2 ? 'offset-left' : '';
                   return `
-                    <div class="duo-node-wrap ${offsetCls}">
-                      <button class="duo-circle ${done ? 'completed' : unlocked ? '' : 'locked'}" ${unlocked ? '' : 'disabled'} data-preview-lvl="${l.id}" aria-label="Level ${l.id + 1}: ${esc(l.title)}">
-                        ${done ? '✓' : unlocked ? l.id + 1 : '🔒'}
-                      </button>
-                      <div class="duo-card ${done ? 'completed' : unlocked ? '' : 'locked'}">
-                        <div class="space-between">
-                          <span class="env-pill">${l.envIcon || '🏫'} ${esc(l.env || 'Lab')}</span>
-                          <span class="badge ${done ? 'badge-green' : 'badge-amber'}">+${l.xp} XP</span>
-                        </div>
-                        <h3 style="font-size:1.12rem;color:var(--navy);">${esc(l.title)}</h3>
-                        <p class="muted" style="font-size:0.86rem;">${esc(l.summary)}</p>
-                        <div class="row mt-1">
-                          <button class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" ${unlocked ? '' : 'disabled'} data-preview-lvl="${l.id}">
-                            ${done ? '↺ Replay' : unlocked ? '▶ Play Level' : '🔒 Locked'}
-                          </button>
-                          <button class="btn btn-sm ${qDone ? 'btn-success' : 'btn-outline'}" ${unlocked ? '' : 'disabled'} data-quiz-lvl="${l.id}">
-                            ${qDone ? '✓ Quiz' : '📝 Quiz'}
-                          </button>
-                        </div>
+                    <div class="level-card ${done ? 'completed' : unlocked ? '' : 'locked'}">
+                      <div class="space-between">
+                        <div class="level-num">${done ? '✓' : unlocked ? l.id + 1 : '🔒'}</div>
+                        <span class="badge ${done ? 'badge-green' : 'badge-amber'}">+${l.xp} XP</span>
+                      </div>
+                      <h3 style="font-size:1.12rem;">${esc(l.title)}</h3>
+                      <p class="muted" style="font-size:0.84rem;">${esc(l.summary)}</p>
+                      <ul class="obj-list">
+                        ${l.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}
+                      </ul>
+                      <div class="row mt-2" style="margin-top:auto;">
+                        <button class="btn btn-sm ${unlocked ? 'btn-primary' : 'btn-ghost'}" ${unlocked ? '' : 'disabled'} data-preview-lvl="${l.id}">
+                          ${done ? '↺ Replay' : unlocked ? '▶ Open Level' : '🔒 Locked'}
+                        </button>
+                        <button class="btn btn-sm ${qDone ? 'btn-success' : 'btn-outline'}" ${unlocked ? '' : 'disabled'} data-quiz-lvl="${l.id}">
+                          ${qDone ? '✓ Quiz' : '📝 Quiz'}
+                        </button>
                       </div>
                     </div>
                   `;

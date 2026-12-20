@@ -47,12 +47,22 @@
         <div class="nav-right">
           <span class="xp-chip" title="Total XP">⚡ ${st.xp} XP</span>
           <span class="streak-chip" title="Daily streak">🔥 ${st.streak}</span>
+          <select class="lang-select" id="nav-lang" aria-label="Language">
+            <option value="en" ${st.lang === 'en' ? 'selected' : ''}>EN</option>
+            <option value="hi" ${st.lang === 'hi' ? 'selected' : ''}>हिं</option>
+            <option value="es" ${st.lang === 'es' ? 'selected' : ''}>ES</option>
+          </select>
           <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
         </div>
       </header>
       ${renderSubnav()}
     `;
 
+    document.getElementById('nav-lang').onchange = (e) => {
+      st.lang = e.target.value;
+      global.RSState.save();
+      render();
+    };
     document.getElementById('mobile-menu-btn').onclick = () => {
       header.querySelector('.topbar').classList.toggle('menu-open');
     };
@@ -127,7 +137,7 @@
     } else if (route === 'build') {
       const m = sub === 'lesson' ? 'lesson' : 'free';
       const lvlId = typeof labOpts.lessonId === 'number' ? labOpts.lessonId : global.RSState.get().currentLevel;
-      main.innerHTML = global.RSLab.renderHTML({ mode: m, lessonId: lvlId, projectName: labOpts.projectName, tab: labOpts.tab });
+      main.innerHTML = global.RSLab.renderHTML({ mode: m, lessonId: lvlId, projectName: labOpts.projectName });
       global.RSLab.mount({ loadPreset: labOpts.loadPreset });
     }
 

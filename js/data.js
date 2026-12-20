@@ -7,17 +7,43 @@
 (function (global) {
   const I18N = {
     en: {
-      tagline: 'Little Sparks. Big Innovations.',
+      tagline: 'Learn & Build Robotics',
       navHome: 'Home',
       navLearn: 'Learn',
       navBuild: 'Build',
       startLearning: 'Start Learning',
-      tryLab: 'Explore RoboLab',
+      tryLab: 'Try RoboLab',
       continueLearning: 'Continue Learning',
       run: 'Run',
       stop: 'Stop',
       reset: 'Reset',
       freeBuild: 'Free Build',
+    },
+    hi: {
+      tagline: 'रोबोटिक्स सीखें और बनाएं',
+      navHome: 'होम',
+      navLearn: 'सीखें',
+      navBuild: 'बनाएं',
+      startLearning: 'सीखना शुरू करें',
+      tryLab: 'रोबोलैब चलाएं',
+      continueLearning: 'आगे सीखें',
+      run: 'चलाएं',
+      stop: 'रोकें',
+      reset: 'रीसेट',
+      freeBuild: 'फ्री बिल्ड',
+    },
+    es: {
+      tagline: 'Aprende y Construye Robótica',
+      navHome: 'Inicio',
+      navLearn: 'Aprender',
+      navBuild: 'Construir',
+      startLearning: 'Empezar',
+      tryLab: 'Probar RoboLab',
+      continueLearning: 'Seguir aprendiendo',
+      run: 'Ejecutar',
+      stop: 'Detener',
+      reset: 'Reiniciar',
+      freeBuild: 'Construcción libre',
     },
   };
 
@@ -320,11 +346,9 @@
     {
       id: 0,
       tier: 'Beginner',
-      env: 'School Classroom',
-      envIcon: '🏫',
-      title: 'Classroom Fan Motor',
+      title: 'Light Up the Motor',
       xp: 100,
-      summary: 'Build your very first closed circuit to spin a tiny desk fan in your school classroom.',
+      summary: 'Build your very first closed circuit with a battery, switch, and DC motor.',
       objectives: [
         'Connect Battery (+) through a Switch to Motor A',
         'Return Motor B back to Battery (−)',
@@ -351,11 +375,9 @@
     {
       id: 1,
       tier: 'Beginner',
-      env: 'Smart Farm',
-      envIcon: '🌾',
-      title: 'Farm Gate Reverse!',
+      title: 'Reverse the Spin!',
       xp: 120,
-      summary: 'Flip the wires on a DC motor so a smart farm gate can open and close in reverse.',
+      summary: 'Flip polarity into the DC motor to drive your robot backward.',
       objectives: [
         'Keep using a safe 6V battery',
         'Connect Battery (+) to Motor terminal B',
@@ -382,11 +404,9 @@
     {
       id: 2,
       tier: 'Beginner',
-      env: 'City Street',
-      envIcon: '🚦',
-      title: 'Street Cycle Headlight',
+      title: 'Safe LED Headlight',
       xp: 140,
-      summary: 'Protect an LED headlight with a resistor so it shines safely on busy evening streets.',
+      summary: 'Protect an LED with a resistor and wire its + / − legs the right way.',
       objectives: [
         'Place a Battery (6V), Resistor (220Ω), and LED',
         'Put the Resistor in series with the LED',
@@ -413,11 +433,9 @@
     {
       id: 3,
       tier: 'Intermediate',
-      env: 'Science Lab',
-      envIcon: '🔬',
       title: 'Safety Lab: Break & Fix!',
       xp: 160,
-      summary: 'Test a short circuit and overvoltage safely in your school lab, then fix it!',
+      summary: 'Cause a short circuit safely in simulation, see an overvoltage fault, then fix it!',
       objectives: [
         'Step 1: Cause a short circuit (wire Battery + directly to −)',
         'Step 2: Try powering the 6V motor with a 12V battery',
@@ -444,11 +462,9 @@
     {
       id: 4,
       tier: 'Intermediate',
-      env: 'School Bus',
-      envIcon: '🚌',
-      title: 'School Crossing Buzzer',
+      title: 'Alarm Buzzer Circuit',
       xp: 160,
-      summary: 'Wire a 6V buzzer with a switch to build a friendly warning horn for a school crossing.',
+      summary: 'Wire a 6V buzzer controlled by a switch to create a robot horn.',
       objectives: [
         'Use a 6V battery, Switch, and Buzzer',
         'Wire Battery (+) → Switch → Buzzer (+)',
@@ -475,11 +491,9 @@
     {
       id: 5,
       tier: 'Intermediate',
-      env: 'Smart Farm',
-      envIcon: '🌱',
-      title: 'Garden Pump & Light Hub',
+      title: 'Breadboard Power Hub',
       xp: 180,
-      summary: 'Share power from one battery across a farm water motor and a status LED on a breadboard.',
+      summary: 'Share power from one battery across a safe LED and a DC motor using a mini breadboard.',
       objectives: [
         'Feed Battery (+) to Breadboard top rail (R1) and (−) to bottom rail (B1)',
         'Power a Motor from R2/B2 AND a protected LED (with resistor) from R3/B3',
@@ -508,11 +522,9 @@
     {
       id: 6,
       tier: 'Advanced',
-      env: 'School Campus',
-      envIcon: '🏫',
-      title: 'Campus Delivery Cart',
+      title: 'Motor Driver Powerhouse',
       xp: 220,
-      summary: 'Power a heavy-duty wheel motor safely through a Motor Driver for a school project cart.',
+      summary: 'Drive a DC motor safely through an L298N Motor Driver module.',
       objectives: [
         'Connect 6V Battery to Motor Driver VCC & GND',
         'Connect Motor Driver M+ and M− to the DC Motor',
@@ -539,11 +551,9 @@
     {
       id: 7,
       tier: 'Advanced',
-      env: 'City Street',
-      envIcon: '🛣️',
-      title: 'Smart Traffic Sensor',
+      title: 'Smart Distance Sensor',
       xp: 240,
-      summary: 'Connect a SparkUno brain and Ultrasonic Sensor to measure distance on a busy city street.',
+      summary: 'Power a SparkUno Brain and connect an Ultrasonic Sensor to detect obstacles.',
       objectives: [
         'Power SparkUno (VIN/GND) and Ultrasonic Sensor (VCC/GND) with 6V',
         'Connect Ultrasonic SIG → SparkUno S1',
@@ -570,11 +580,9 @@
     {
       id: 8,
       tier: 'Advanced',
-      env: 'Clean City Rover',
-      envIcon: '🤖',
-      title: 'Autonomous City Rover',
+      title: 'Autonomous Rover Brain',
       xp: 300,
-      summary: 'Build a smart rover brain that senses obstacles on city streets and steers around them!',
+      summary: 'Combine Battery + SparkUno + Motor Driver + Motor + Ultrasonic Sensor into a complete rover circuit.',
       objectives: [
         'Power SparkUno, Ultrasonic Sensor, and Motor Driver from 6V',
         'Connect Ultrasonic SIG → SparkUno S1',

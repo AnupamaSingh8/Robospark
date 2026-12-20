@@ -108,8 +108,6 @@
     mode = opts.mode || 'lesson';
     if (typeof opts.lessonId === 'number') activeLessonId = opts.lessonId;
     if (opts.projectName) currentProjectName = opts.projectName;
-    if (opts.tab && ['guide', 'props', 'mentor'].includes(opts.tab)) rightTab = opts.tab;
-    else rightTab = 'guide';
 
     const compsByCat = {};
     for (const c of global.RSData.COMPONENTS) {
