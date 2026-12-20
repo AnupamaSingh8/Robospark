@@ -173,7 +173,6 @@
             <div class="tool-group" style="margin-left:auto;">
               <button class="tool-btn" id="lab-preset-rover" title="Load working Autonomous Rover">⚡ Rover Preset</button>
               <button class="tool-btn" id="lab-save-proj" title="Save project">💾 Save</button>
-              <button class="btn btn-spark btn-sm" id="lab-send-sim">🤖 Test in Arena</button>
             </div>
           </div>
 
@@ -396,7 +395,7 @@
       const lesson = global.RSData.LEVELS[activeLessonId];
       el.innerHTML = `<b>Level ${lesson.id + 1}: ${lesson.title}</b> — ${lesson.summary} <span style="color:#93c5fd;">(Tip: Click terminal dot → terminal dot to wire · Click switch to toggle)</span>`;
     } else {
-      el.innerHTML = `<b>🏗️ Free Build Mode</b> — Build any circuit, save & share it, or click <b>Test in Arena</b>!`;
+      el.innerHTML = `<b>🏗️ Free Build Mode</b> — Build any circuit, save & share it with friends!`;
     }
   }
 
@@ -419,10 +418,6 @@
     });
     lastResult = res;
     isRunning = true;
-
-    // Persist validated robot state for the Simulation Arena!
-    global.RSState.get().lastValidatedRobotState = res.robotState;
-    global.RSState.save();
 
     // Track Safety Lab steps
     if (lesson && lesson.goalKey === 'safety_trio') {
@@ -472,8 +467,6 @@
         if (lesson.id + 1 < global.RSData.LEVELS.length) {
           actionHTML += `<button class="btn btn-primary btn-sm" id="btn-lab-next">➡ Next Level</button>`;
         }
-      } else if (res.robotState.powered) {
-        actionHTML += `<button class="btn btn-spark btn-sm" id="btn-lab-arena">🤖 Drive in Arena</button>`;
       }
 
       setStatus(res.status, res.status === 'ok' ? `✅ ${res.message}` : `⚠️ ${res.message}`, actionHTML);
@@ -490,8 +483,6 @@
         setStatus('info', `Welcome to Level ${activeLessonId + 1}! Wire your circuit and press Run.`);
         draw();
       };
-      const aBtn = document.getElementById('btn-lab-arena');
-      if (aBtn) aBtn.onclick = () => global.RSApp.navigate('simulate');
     }
 
     startAnimLoop();
@@ -1216,16 +1207,10 @@
       pushUndo();
       loadData(global.RSData.CIRCUIT_PRESETS.autonomous_rover);
       fitView();
-      setStatus('info', 'Autonomous Rover preset loaded! Press Run to validate, then Test in Arena!');
+      setStatus('info', 'Autonomous Rover preset loaded! Press Run to test your circuit!');
       draw();
     };
     document.getElementById('lab-save-proj').onclick = saveCurrentProject;
-    document.getElementById('lab-send-sim').onclick = () => {
-      const res = global.RSCircuit.evaluateCircuit(parts, wires, {});
-      global.RSState.get().lastValidatedRobotState = res.robotState;
-      global.RSState.save();
-      global.RSApp.navigate('simulate');
-    };
 
     // Wire colors
     document.querySelectorAll('.lab-toolbar .wire-swatch').forEach((sw) => {

@@ -1,16 +1,15 @@
 /* ============================================================
    RoboSpark — Application Shell, Navigation & Gamification FX
    Separates Home · Learn (Dashboard/Roadmap/Flashcards) ·
-   Build (Guided RoboLab / Free Build) · Simulate · Schools
+   Build (Guided RoboLab / Free Build)
    ============================================================ */
 (function (global) {
-  let route = 'home'; // 'home' | 'learn' | 'build' | 'simulate' | 'teacher'
+  let route = 'home'; // 'home' | 'learn' | 'build'
   let sub = 'dashboard'; // learn: dashboard|roadmap|flashcards | build: lesson|free
   let labOpts = {};
 
   function navigate(newRoute, opts = {}) {
     if (global.RSLab) global.RSLab.stopAnim();
-    if (global.RSSim) global.RSSim.stopSim();
 
     route = newRoute;
     if (opts.sub) sub = opts.sub;
@@ -43,8 +42,6 @@
           <button class="nav-pill ${route === 'home' ? 'active' : ''}" data-nav="home">🏠 ${t('navHome')}</button>
           <button class="nav-pill ${route === 'learn' ? 'active' : ''}" data-nav="learn" data-sub="dashboard">📚 ${t('navLearn')}</button>
           <button class="nav-pill ${route === 'build' ? 'active' : ''}" data-nav="build" data-sub="free">🔧 ${t('navBuild')}</button>
-          <button class="nav-pill ${route === 'simulate' ? 'active' : ''}" data-nav="simulate">🤖 ${t('navSim')}</button>
-          <button class="nav-pill ${route === 'teacher' ? 'active' : ''}" data-nav="teacher">🏫 ${t('navTeacher')}</button>
         </nav>
 
         <div class="nav-right">
@@ -108,7 +105,6 @@
               <button style="text-align:left;color:#cbd5e1;" data-nav="learn" data-sub="roadmap">Learning Roadmap</button>
               <button style="text-align:left;color:#cbd5e1;" data-nav="learn" data-sub="flashcards">Hardware Flashcards</button>
               <button style="text-align:left;color:#cbd5e1;" data-nav="build" data-sub="free">Free Build RoboLab</button>
-              <button style="text-align:left;color:#cbd5e1;" data-nav="simulate">2D Robot Arena</button>
             </div>
           </div>
           <div style="max-width:300px;color:#94a3b8;font-size:0.78rem;">
@@ -143,12 +139,6 @@
       const lvlId = typeof labOpts.lessonId === 'number' ? labOpts.lessonId : global.RSState.get().currentLevel;
       main.innerHTML = global.RSLab.renderHTML({ mode: m, lessonId: lvlId, projectName: labOpts.projectName });
       global.RSLab.mount({ loadPreset: labOpts.loadPreset });
-    } else if (route === 'simulate') {
-      main.innerHTML = global.RSSim.renderHTML();
-      global.RSSim.mount();
-    } else if (route === 'teacher') {
-      main.innerHTML = global.RSViews.renderTeacher();
-      global.RSViews.bindTeacher();
     }
 
     renderFooter();
